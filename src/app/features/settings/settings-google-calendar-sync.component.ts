@@ -31,7 +31,7 @@ export class SettingsGoogleCalendarSyncComponent implements OnInit {
   private readonly calendarSyncService = inject(GoogleCalendarSyncService);
   private readonly router = inject(Router);
 
-  currentUser = this.authService.currentUserSig as unknown as () => any;
+  currentUser = this.authService.currentUserSig;
 
   calendarAuthenticated = computed(() => this.calendarService.isAuthenticated());
   syncEnabled = computed(() => !!this.currentUser()?.googleCalendarSyncEnabled);
@@ -70,8 +70,8 @@ export class SettingsGoogleCalendarSyncComponent implements OnInit {
     try {
       await this.authService.updateProfile({
         googleCalendarSyncEnabled: next,
-        calendarSyncStatus: next ? 'pending' : undefined,
-      } as any);
+        ...(next ? { calendarSyncStatus: 'pending' as const } : {}),
+      });
       if (next && this.calendarAuthenticated()) {
         await this.loadCalendars();
       }
@@ -85,7 +85,7 @@ export class SettingsGoogleCalendarSyncComponent implements OnInit {
       await this.authService.updateProfile({
         googleCalendarId: calendarId,
         calendarSyncStatus: 'pending',
-      } as any);
+      });
     } catch (err) {
       console.error('Failed to select calendar:', err);
     }
@@ -101,7 +101,7 @@ export class SettingsGoogleCalendarSyncComponent implements OnInit {
       });
     } catch (err) {
       console.error('Calendar pull failed:', err);
-      await this.authService.updateProfile({ calendarSyncStatus: 'error' } as any);
+      await this.authService.updateProfile({ calendarSyncStatus: 'error' });
       this.lastSyncResult.set({
         success: false,
         message: 'Calendar sync failed. Reconnect Google and try again.',

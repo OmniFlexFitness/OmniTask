@@ -182,21 +182,22 @@ export class TaskListViewComponent {
         case 'title':
           comparison = a.title.localeCompare(b.title);
           break;
-        case 'dueDate':
-          const dA: any = a.dueDate;
-          const dB: any = b.dueDate;
-          const dateA = dA ? (dA.toDate ? dA.toDate() : new Date(dA)) : new Date(8640000000000000);
-          const dateB = dB ? (dB.toDate ? dB.toDate() : new Date(dB)) : new Date(8640000000000000);
-          comparison = dateA.getTime() - dateB.getTime();
+        case 'dueDate': {
+          const dateA = a.dueDate ? this.toDate(a.dueDate).getTime() : Number.MAX_SAFE_INTEGER;
+          const dateB = b.dueDate ? this.toDate(b.dueDate).getTime() : Number.MAX_SAFE_INTEGER;
+          comparison = dateA - dateB;
           break;
-        case 'priority':
+        }
+        case 'priority': {
           const priorityMap = { high: 3, medium: 2, low: 1 };
           comparison = priorityMap[a.priority] - priorityMap[b.priority];
           break;
-        case 'status':
+        }
+        case 'status': {
           const statusMap = { todo: 1, 'in-progress': 2, done: 3 };
           comparison = statusMap[a.status] - statusMap[b.status];
           break;
+        }
       }
 
       return direction === 'asc' ? comparison : -comparison;
@@ -332,9 +333,9 @@ export class TaskListViewComponent {
     this.clearSelection();
   }
 
-  private toDate(dateValue: any): Date {
+  private toDate(dateValue: Date | { toDate(): Date } | string | number): Date {
     if (dateValue instanceof Date) return dateValue;
-    if (dateValue?.toDate) return dateValue.toDate();
+    if (typeof dateValue === 'object') return dateValue.toDate();
     return new Date(dateValue);
   }
 
@@ -347,16 +348,15 @@ export class TaskListViewComponent {
     }
   }
 
-  formatDate(date: any): string {
+  formatDate(date: Task['dueDate'] | string | number): string {
     if (!date) return '-';
-    const d = date.toDate ? date.toDate() : new Date(date);
+    const d = this.toDate(date);
     return d.toLocaleDateString(undefined, { month: 'short', day: 'numeric' });
   }
 
   isOverdue(task: Task): boolean {
     if (task.status === 'done' || !task.dueDate) return false;
-    const dateVal: any = task.dueDate;
-    const due = dateVal.toDate ? dateVal.toDate() : new Date(dateVal);
+    const due = this.toDate(task.dueDate);
     const now = new Date();
     now.setHours(0, 0, 0, 0);
     return due < now;
@@ -379,9 +379,10 @@ export class TaskListViewComponent {
         }
         return String(val);
       case 'status':
-      case 'dropdown':
+      case 'dropdown': {
         const opt = field.options?.find((o) => o.id === val);
         return opt ? opt.label : String(val);
+      }
       case 'url':
         return String(val).replace(/^https?:\/\//, ''); // Clean URL
       default:
@@ -430,7 +431,7 @@ export class TaskListViewComponent {
     }
   }
 
-  onNestDrop(event: CdkDragDrop<any>, parentTask: Task): void {
+  onNestDrop(event: CdkDragDrop<Task[]>, parentTask: Task): void {
     if (event.previousContainer === event.container) return;
 
     const child = event.item.data as Task;
