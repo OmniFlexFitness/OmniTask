@@ -5,10 +5,11 @@ import {
   signInWithPopup,
   user,
   User,
-  OAuthCredential,
 } from '@angular/fire/auth';
 import {
   Firestore,
+  arrayRemove,
+  arrayUnion,
   collection,
   doc,
   getDoc,
@@ -18,13 +19,12 @@ import {
   updateDoc,
   where,
 } from '@angular/fire/firestore';
-import { arrayRemove, arrayUnion } from 'firebase/firestore';
 import { Router } from '@angular/router';
 import { Functions, httpsCallable } from '@angular/fire/functions';
 import { DEFAULT_USER_PERMISSIONS, UserPermissions, UserProfile } from '../models/user.model';
 import { SUPER_ADMIN_EMAIL } from '../constants';
 import { DialogService } from '../services/dialog.service';
-import { GOOGLE_OAUTH_SCOPES, googleOAuthRedirectUri } from './google-oauth.scopes';
+import { googleOAuthRedirectUri } from './google-oauth.scopes';
 import { switchMap, map } from 'rxjs/operators';
 import { of, from, Observable } from 'rxjs';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';

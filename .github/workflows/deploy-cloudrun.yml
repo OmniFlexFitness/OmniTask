@@ -86,11 +86,32 @@ jobs:
           docker build -t ${{ env.ARTIFACT_REGISTRY }}/${{ env.PROJECT_ID }}/omnitask/${{ env.SERVICE_NAME }}:latest .
 
       - name: Push Docker image
+        id: push
+        # Temporary no-billing mode (issue #214): when Google Cloud billing is
+        # off, Artifact Registry rejects the push with "requires billing to be
+        # enabled". That one error switches the run to a Spark-plan deploy
+        # (Hosting + Firestore only). Any other push failure still fails the
+        # job. When billing is back the push succeeds and the full path runs.
         run: |
-          docker push ${{ env.ARTIFACT_REGISTRY }}/${{ env.PROJECT_ID }}/omnitask/${{ env.SERVICE_NAME }}:${{ steps.version.outputs.version }}
-          docker push ${{ env.ARTIFACT_REGISTRY }}/${{ env.PROJECT_ID }}/omnitask/${{ env.SERVICE_NAME }}:latest
+          set +e
+          IMAGE=${{ env.ARTIFACT_REGISTRY }}/${{ env.PROJECT_ID }}/omnitask/${{ env.SERVICE_NAME }}
+          : > push.log
+          for TAG in ${{ steps.version.outputs.version }} latest; do
+            docker push "$IMAGE:$TAG" 2>&1 | tee -a push.log
+            code=${PIPESTATUS[0]}
+            if [ $code -ne 0 ]; then
+              if grep -q "requires billing to be enabled" push.log; then
+                echo "billing_blocked=true" >> "$GITHUB_OUTPUT"
+                echo "::warning title=Google Cloud billing is off::Image push was rejected because billing is not enabled. Skipping Cloud Run and Functions; deploying Firebase Hosting and Firestore only (see issue 214)."
+                exit 0
+              fi
+              exit $code
+            fi
+          done
+          echo "billing_blocked=false" >> "$GITHUB_OUTPUT"
 
       - name: Deploy to Cloud Run
+        if: steps.push.outputs.billing_blocked != 'true'
         run: |
           gcloud run deploy ${{ env.SERVICE_NAME }} \
             --image ${{ env.ARTIFACT_REGISTRY }}/${{ env.PROJECT_ID }}/omnitask/${{ env.SERVICE_NAME }}:${{ steps.version.outputs.version }} \
@@ -114,15 +135,18 @@ jobs:
         run: yarn build
 
       - name: Install Firebase Functions dependencies
+        if: steps.push.outputs.billing_blocked != 'true'
         run: |
           cd functions
           npm ci
           cd ..
 
       - name: Enable Required APIs for Firebase Extensions
+        if: steps.push.outputs.billing_blocked != 'true'
         run: gcloud services enable firebaseinstallations.googleapis.com aiplatform.googleapis.com --project ${{ env.PROJECT_ID }}
 
       - name: Ensure Functions secrets exist
+        if: steps.push.outputs.billing_blocked != 'true'
         # The GitHub Issues integration functions bind these secrets via
         # defineSecret(). `firebase deploy --non-interactive` aborts the whole
         # deploy if any bound secret is missing in Secret Manager
@@ -131,15 +155,42 @@ jobs:
         # yet so the deploy proceeds. Set real values later (without code
         # changes) via: firebase functions:secrets:set <NAME> --project <id>.
         # Existing secrets are never overwritten — the describe check skips them.
+        #
+        # ANTHROPIC_API_KEY (Claude-powered AI task features) is seeded from the
+        # GitHub repository secret of the same name when it is set, so the AI
+        # callables work right after the first deploy; otherwise it gets the
+        # same placeholder and the callables return "AI features are not
+        # configured" until the secret is set. If an earlier deploy left the
+        # placeholder and the GitHub secret is set now, a new version is added
+        # so adding the GitHub secret later still takes effect. A real value
+        # already in Secret Manager is never overwritten from here; rotate it
+        # with `firebase functions:secrets:set ANTHROPIC_API_KEY`.
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
         run: |
           for SECRET in \
             GITHUB_APP_ID \
             GITHUB_APP_PRIVATE_KEY \
             GITHUB_CLIENT_ID \
             GITHUB_CLIENT_SECRET \
-            GITHUB_WEBHOOK_SECRET; do
+            GITHUB_WEBHOOK_SECRET \
+            ANTHROPIC_API_KEY; do
             if gcloud secrets describe "$SECRET" --project "${{ env.PROJECT_ID }}" >/dev/null 2>&1; then
-              echo "Secret $SECRET already exists; leaving it untouched."
+              if [ "$SECRET" = "ANTHROPIC_API_KEY" ] && [ -n "$ANTHROPIC_API_KEY" ] && \
+                 [ "$(gcloud secrets versions access latest --secret "$SECRET" --project "${{ env.PROJECT_ID }}" 2>/dev/null)" = "placeholder" ]; then
+                echo "Secret $SECRET holds the deploy placeholder; adding a version from the GitHub repository secret"
+                printf '%s' "$ANTHROPIC_API_KEY" | gcloud secrets versions add "$SECRET" \
+                  --data-file=- \
+                  --project "${{ env.PROJECT_ID }}"
+              else
+                echo "Secret $SECRET already exists; leaving it untouched."
+              fi
+            elif [ "$SECRET" = "ANTHROPIC_API_KEY" ] && [ -n "$ANTHROPIC_API_KEY" ]; then
+              echo "Creating $SECRET from the GitHub repository secret"
+              printf '%s' "$ANTHROPIC_API_KEY" | gcloud secrets create "$SECRET" \
+                --data-file=- \
+                --replication-policy=automatic \
+                --project "${{ env.PROJECT_ID }}"
             else
               echo "Creating placeholder for missing secret: $SECRET"
               printf 'placeholder' | gcloud secrets create "$SECRET" \
@@ -150,6 +201,9 @@ jobs:
           done
 
       - name: Deploy to Firebase (Hosting, Firestore, Functions)
+        env:
+          # Without billing only the Spark-plan products can deploy.
+          DEPLOY_ONLY: ${{ steps.push.outputs.billing_blocked == 'true' && 'hosting,firestore' || 'hosting,firestore,functions' }}
         # Creating ~28 gen2 functions at once intermittently trips Cloud Run
         # container startup healthchecks ("failed to start and listen on
         # PORT=8080 within timeout") on a shifting subset of functions. Firebase
@@ -161,7 +215,8 @@ jobs:
           attempts=4
           for i in $(seq 1 $attempts); do
             echo "::group::Firebase deploy attempt $i/$attempts"
-            npx firebase-tools deploy --only hosting,firestore,functions \
+            echo "Deploying: $DEPLOY_ONLY"
+            npx firebase-tools deploy --only "$DEPLOY_ONLY" \
               --project ${{ env.PROJECT_ID }} --non-interactive --force
             code=$?
             echo "::endgroup::"
@@ -193,7 +248,12 @@ jobs:
 
       - name: Output deployment URLs
         run: |
-          URL=$(gcloud run services describe ${{ env.SERVICE_NAME }} --region ${{ env.REGION }} --format 'value(status.url)')
-          echo "🚀 Cloud Run: $URL"
+          if [ "${{ steps.push.outputs.billing_blocked }}" = "true" ]; then
+            echo "⚠️ Google Cloud billing is off: Cloud Run and Cloud Functions were NOT deployed (issue 214)."
+            echo "⚠️ AI features, GitHub integration, email and scheduled jobs are unavailable until billing is re-enabled."
+          else
+            URL=$(gcloud run services describe ${{ env.SERVICE_NAME }} --region ${{ env.REGION }} --format 'value(status.url)')
+            echo "🚀 Cloud Run: $URL"
+          fi
           echo "🔥 Firebase Hosting: https://omnitask-475422.web.app"
           echo "📦 Version: ${{ steps.version.outputs.version }}"

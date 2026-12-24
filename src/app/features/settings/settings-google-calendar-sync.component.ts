@@ -70,7 +70,7 @@ export class SettingsGoogleCalendarSyncComponent implements OnInit {
     try {
       await this.authService.updateProfile({
         googleCalendarSyncEnabled: next,
-        calendarSyncStatus: next ? 'pending' : undefined,
+        ...(next ? { calendarSyncStatus: 'pending' as const } : {}),
       });
       if (next && this.calendarAuthenticated()) {
         await this.loadCalendars();

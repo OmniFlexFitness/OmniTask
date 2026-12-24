@@ -41,9 +41,10 @@ This file is read by every Antigravity agent operating in this workspace. It enc
 
 ### Tooling
 - **Version control**: Git, hosted on GitHub at `OmniFlexFitness/OmniTask`
-- **Package manager**: npm (lockfile NOT committed; see `.gitignore`)
-- **Local dev**: `npm install && ng serve` → `http://localhost:4200`
-- **Firebase emulators**: `firebase emulators:start` for offline Firestore/Functions testing
+- **Package manager**: Yarn 1 for the web app (`yarn.lock` committed, `package-lock.json` gitignored, `packageManager` pinned in `package.json`); npm for `functions/` (`functions/package-lock.json` committed)
+- **Local dev**: `yarn install && yarn dev:local` → `http://localhost:4200` (fully local: emulators + functions + app; see `docs/local-development.md`). `ng serve` alone talks to production Firebase.
+- **Firebase emulators**: `yarn emulators` (Auth, Firestore, Functions, Storage under the offline-only project `demo-omnitask`)
+- **AI features**: Claude API via `functions/src/ai/claude.ts`; secret `ANTHROPIC_API_KEY` (never commit it; locally it lives in gitignored `functions/.secret.local`)
 
 ---
 
@@ -202,16 +203,6 @@ Stack: Flutter 3.27+ stable, Riverpod 2.x, `go_router`, FlutterFire (core/auth/f
 When a task references mobile-specific work, operate inside `mobile/` and follow the Flutter side of the OmniFlex code-review checklist (`AsyncValue` handling, `OmniFlexColors`/`Typography`/`Spacing`/`Effects`, `go_router` routes, no `print`, no App Check bypass). The Cloud Run web deploy chain ignores `mobile/` (see `.dockerignore`); pushes to `mobile/**` should not be sent to `live` until web parity is intentional.
 
 ---
-
-## Cursor Cloud Agents
-
-The Angular app is installed with Yarn 1.22 from the committed `yarn.lock` (`yarn install --frozen-lockfile`). `package-lock.json` is gitignored. Cloud Functions are a separate package: `npm ci --prefix functions` (the functions `engines` field says Node 20; CI and this environment use Node 22, which prints an `EBADENGINE` warning and still installs).
-
-Dev server: `yarn start -- --host 0.0.0.0 --port 4200` (http://localhost:4200). Sign-in is Google OAuth against Firebase project `omnitask-475422`. Routes that do not need an account: `/login` and `/demo/board` (local demo board; Add Task updates in-memory state only).
-
-`yarn.lock` resolves `vite` to 6.4.2, including the `vite@7.3.2` request from `@angular/build`. That client's overlay hint is split across lines, and `@angular/build` asserts it can delete a one-line copy, so `ng serve` returns 500 for `/@vite/client` until that hint is joined onto one line. Cloud Agent install does that rewrite in `node_modules` after `yarn install`. Do not commit `node_modules`.
-
-`functions/node_modules` is committed. `npm ci` rewrites it; do not commit that diff. Flutter under `mobile/` is not required to run the web app.
 
 ## Learned User Preferences
 

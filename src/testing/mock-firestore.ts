@@ -90,3 +90,9 @@ export const writeBatch = jasmine.createSpy('writeBatch').and.returnValue({
 export const deleteField = jasmine.createSpy('deleteField').and.returnValue({});
 export const or = jasmine.createSpy('or').and.returnValue({});
 export const and = jasmine.createSpy('and').and.returnValue({});
+export const arrayUnion = jasmine.createSpy('arrayUnion').and.callFake((...values: unknown[]) => ({
+  operation: 'arrayUnion', values,
+}));
+export const arrayRemove = jasmine.createSpy('arrayRemove').and.callFake((...values: unknown[]) => ({
+  operation: 'arrayRemove', values,
+}));
