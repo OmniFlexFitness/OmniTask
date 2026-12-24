@@ -124,6 +124,9 @@
               @for (dayIdx of dayIndices; track dayIdx) {
                 <div
                   class="relative min-h-[48px] border-r border-white/5 hover:bg-white/[0.02] transition-colors cursor-pointer"
+                  #timeCell role="group" tabindex="0"
+                  [attr.aria-label]="'Add block at ' + hour"
+                  (keydown.enter)="$event.target === timeCell && timeCell.click()"
                   (click)="onCellClick(dayIdx, hour)"
                 >
                   <!-- Blocks in this cell -->
@@ -159,7 +162,7 @@
           [preselectedDay]="preselectedDay()"
           [preselectedTime]="preselectedTime()"
           [currentWeekDate]="currentMondayISO()"
-          (close)="closeModal()"
+          (closeRequested)="closeModal()"
           (saved)="closeModal()"
         />
       }

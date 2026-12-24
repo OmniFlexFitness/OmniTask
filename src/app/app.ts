@@ -1,4 +1,4 @@
-import { Component, inject, signal, OnInit, OnDestroy, DestroyRef } from '@angular/core';
+import { Component, ChangeDetectionStrategy, inject, signal, OnInit, OnDestroy, DestroyRef } from '@angular/core';
 import { KeyboardShortcutsService } from './core/services/keyboard-shortcuts.service';
 import { RouterOutlet } from '@angular/router';
 import { CommonModule } from '@angular/common';
@@ -8,7 +8,6 @@ import { DialogComponent } from './shared/components/dialog.component';
 import { KeyboardShortcutsHelpComponent } from './shared/components/keyboard-shortcuts-help.component';
 import { EmulatorBannerComponent } from './shared/components/emulator-banner.component';
 import { AuthService } from './core/auth/auth.service';
-import { initOmniFlexEffects } from './core/theme/omniflex-effects';
 import { initGlitchFx, destroyGlitchFx } from './core/theme/glitch-fx';
 import { VersionService } from './core/services/version.service';
 import { DEFAULT_VERSION } from './core/constants';
@@ -16,6 +15,7 @@ import { DEFAULT_VERSION } from './core/constants';
 @Component({
   selector: 'app-root',
   standalone: true,
+  changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
     CommonModule,
     RouterOutlet,

@@ -1,12 +1,13 @@
-<div class="fixed inset-0 z-50 flex items-center justify-end sm:justify-center p-0 sm:p-4 bg-slate-900/75 transition-all" (click)="onExampleClick($event)">
-  <div class="w-full h-full sm:h-auto sm:max-w-3xl sm:max-h-[90vh] bg-slate-900 border-l sm:border border-white/10 sm:rounded-2xl shadow-2xl flex flex-col overflow-hidden animate-slide-in-right" (click)="$event.stopPropagation()">
+<div class="fixed inset-0 z-50 flex items-center justify-end sm:justify-center p-0 sm:p-4 bg-slate-900/75 transition-all">
+  <button type="button" class="absolute inset-0" aria-label="Dismiss" (click)="onExampleClick($event)"></button>
+  <div class="relative w-full h-full sm:h-auto sm:max-w-3xl sm:max-h-[90vh] bg-slate-900 border-l sm:border border-white/10 sm:rounded-2xl shadow-2xl flex flex-col overflow-hidden animate-slide-in-right">
     
     <!-- Header -->
     <app-task-detail-header
       [task]="task()"
       (toggleComplete)="toggleComplete()"
       (deleteTask)="deleteTask()"
-      (closeDialog)="close.emit()"
+      (closeDialog)="closeRequested.emit()"
     ></app-task-detail-header>
 
     <!-- Body -->
@@ -47,7 +48,7 @@
       <!-- Description -->
       <div class="mb-6">
         <div class="flex items-center justify-between mb-2">
-          <label class="text-xs font-semibold text-slate-500 uppercase tracking-widest">Description</label>
+          <span class="text-xs font-semibold text-slate-500 uppercase tracking-widest">Description</span>
           <app-task-ai-actions
             type="enhanceDescription"
             [task]="task()"
@@ -68,7 +69,7 @@
       <!-- Point Value -->
       @if (project()?.pointScaleConfig) {
         <div class="mb-6">
-          <label class="block text-xs font-semibold text-slate-500 uppercase tracking-widest mb-2">Effort / Points</label>
+          <span class="block text-xs font-semibold text-slate-500 uppercase tracking-widest mb-2">Effort / Points</span>
           <app-task-point-value-input
             [config]="project()?.pointScaleConfig"
             [value]="pointValue()"
@@ -98,9 +99,9 @@
 
       <!-- Dependencies -->
       <div class="mb-6">
-        <label class="block text-xs font-semibold text-slate-500 uppercase tracking-widest mb-3">Dependencies</label>
+        <span class="block text-xs font-semibold text-slate-500 uppercase tracking-widest mb-3">Dependencies</span>
         
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-6">
+        <div role="group" aria-label="Dependencies" class="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-6">
           <!-- Blocked By (waiting on) -->
           <div>
             <div class="flex items-center gap-2 mb-2 text-rose-400 text-sm font-medium">
@@ -177,14 +178,14 @@
       <button
         type="button"
         class="omni-glitch-btn px-4 py-2 text-sm font-medium text-slate-400 hover:text-white hover:bg-white/5 rounded-lg transition-colors"
-        (click)="close.emit()"
+        (click)="closeRequested.emit()"
       >
         Cancel
       </button>
       <button
         type="button"
         class="omni-glitch-btn px-4 py-2 text-sm font-medium text-white bg-cyan-600 hover:bg-cyan-700 rounded-lg transition-colors flex items-center gap-2 shadow-[0_0_14px_rgba(6,182,212,0.5)]"
-        (click)="autoSave(); close.emit()"
+        (click)="autoSave(); closeRequested.emit()"
       >
         <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor">
           <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />

@@ -1,5 +1,4 @@
-import { Type } from '@angular/core';
-import { of, throwError, Subject, BehaviorSubject } from 'rxjs';
+import { of, throwError, BehaviorSubject } from 'rxjs';
 
 /**
  * Common Firebase Test Doubles
@@ -53,6 +52,6 @@ export function fakeAsyncResponse<T>(data: T) {
   return of(data);
 }
 
-export function fakeAsyncError(error: any) {
+export function fakeAsyncError(error: unknown) {
   return throwError(() => error);
 }

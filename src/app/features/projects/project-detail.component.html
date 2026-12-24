@@ -363,7 +363,7 @@
         <app-task-detail-modal
           [task]="openTask()"
           [projectId]="project()?.id ?? null"
-          (close)="openTask.set(null)"
+          (closeRequested)="openTask.set(null)"
           (updated)="onTaskUpdated()"
           (deleted)="onTaskDeleted()"
         ></app-task-detail-modal>
@@ -374,7 +374,7 @@
           [projectId]="project()!.id"
           [initialSectionId]="createModalSectionId()"
           [initialDueDate]="createModalDueDate()"
-          (close)="closeCreateModal()"
+          (closeRequested)="closeCreateModal()"
           (created)="onTaskCreated()"
         ></app-task-create-modal>
       }

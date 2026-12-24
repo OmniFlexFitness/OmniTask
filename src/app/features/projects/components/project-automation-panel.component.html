@@ -27,8 +27,8 @@
 
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
         <div>
-          <label class="block text-xs text-slate-400 mb-1">When field</label>
-          <select
+          <label for="project-automation-panel-when-field" class="block text-xs text-slate-400 mb-1">When field</label>
+          <select id="project-automation-panel-when-field"
             [(ngModel)]="newField"
             (ngModelChange)="onTriggerFieldChange()"
             class="ofx-input text-sm w-full"
@@ -39,21 +39,21 @@
           </select>
         </div>
         <div>
-          <label class="block text-xs text-slate-400 mb-1">Equals</label>
+          <label for="project-automation-panel-equals" class="block text-xs text-slate-400 mb-1">Equals</label>
           @if (newField === 'status') {
-            <select [(ngModel)]="newValue" class="ofx-input text-sm w-full">
+            <select id="project-automation-panel-equals" [(ngModel)]="newValue" class="ofx-input text-sm w-full">
               @for (opt of statusOptions; track opt.value) {
                 <option [value]="opt.value">{{ opt.label }}</option>
               }
             </select>
           } @else if (newField === 'priority') {
-            <select [(ngModel)]="newValue" class="ofx-input text-sm w-full">
+            <select id="project-automation-panel-equals" [(ngModel)]="newValue" class="ofx-input text-sm w-full">
               @for (opt of priorityOptions; track opt.value) {
                 <option [value]="opt.value">{{ opt.label }}</option>
               }
             </select>
           } @else {
-            <select [(ngModel)]="newValue" class="ofx-input text-sm w-full">
+            <select id="project-automation-panel-equals" [(ngModel)]="newValue" class="ofx-input text-sm w-full">
               <option value="">No Section</option>
               @for (section of sectionOptions(); track section.id) {
                 <option [value]="section.id">{{ section.name }}</option>
@@ -64,8 +64,8 @@
       </div>
 
       <div>
-        <label class="block text-xs text-slate-400 mb-1">Then</label>
-        <select [(ngModel)]="newActionType" class="ofx-input text-sm w-full mb-2">
+        <label for="project-automation-panel-then" class="block text-xs text-slate-400 mb-1">Then</label>
+        <select id="project-automation-panel-then" [(ngModel)]="newActionType" class="ofx-input text-sm w-full mb-2">
           <option value="update_field">Update another field</option>
           <option value="move_section">Move to section</option>
         </select>

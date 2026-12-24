@@ -2,7 +2,7 @@ import { Injectable, inject } from '@angular/core';
 import { ProjectService } from './project.service';
 import { TaskService } from './task.service'; // Assuming TaskService allows querying tasks
 import { Tag } from '../models/domain.model';
-import { Observable, map, take } from 'rxjs';
+import { Observable, take } from 'rxjs';
 
 @Injectable({
   providedIn: 'root',

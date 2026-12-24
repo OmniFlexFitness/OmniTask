@@ -1,8 +1,8 @@
-import { Component, input, output, signal, computed, inject, effect , ChangeDetectionStrategy } from '@angular/core';
+import { Component, input, output, signal, inject, effect , ChangeDetectionStrategy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { OverlayModule, CdkOverlayOrigin } from '@angular/cdk/overlay';
-import { Section, CYBERPUNK_COLORS } from '../../core/models/domain.model';
+import { Section } from '../../core/models/domain.model';
 import { ProjectService } from '../../core/services/project.service';
 
 /**
@@ -67,7 +67,7 @@ export class ColumnSettingsMenuComponent {
   });
 
   // Outputs
-  close = output<void>();
+  closeRequested = output<void>();
   colorChanged = output<{ sectionId: string; color: string }>();
   nameChanged = output<{ sectionId: string; name: string }>();
   reorder = output<{ sectionId: string; direction: 'left' | 'right' }>();
@@ -184,6 +184,6 @@ export class ColumnSettingsMenuComponent {
 
   deleteSection(): void {
     this.delete.emit(this.section().id);
-    this.close.emit();
+    this.closeRequested.emit();
   }
 }

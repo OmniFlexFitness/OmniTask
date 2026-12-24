@@ -4,8 +4,8 @@
   <div class="space-y-4 mt-4">
     <!-- Icon -->
     <div>
-      <label class="block text-sm font-medium text-slate-300 mb-2">Project Icon</label>
-      <div class="flex items-center gap-4">
+      <span class="block text-sm font-medium text-slate-300 mb-2">Project Icon</span>
+      <div role="group" aria-label="Project Icon" class="flex items-center gap-4">
         <app-project-icon [project]="project()" [size]="72"></app-project-icon>
         <div class="flex-1 space-y-2">
           <div class="flex flex-wrap gap-2">
@@ -44,8 +44,8 @@
 
     <!-- Project Name -->
     <div>
-      <label class="block text-sm font-medium text-slate-300 mb-2">Project Name</label>
-      <input
+      <label for="project-basic-info-project-name" class="block text-sm font-medium text-slate-300 mb-2">Project Name</label>
+      <input id="project-basic-info-project-name"
         type="text"
         [value]="project().name"
         (input)="onNameChange($event)"
@@ -56,8 +56,8 @@
 
     <!-- Description -->
     <div>
-      <label class="block text-sm font-medium text-slate-300 mb-2">Description</label>
-      <textarea
+      <label for="project-basic-info-description" class="block text-sm font-medium text-slate-300 mb-2">Description</label>
+      <textarea id="project-basic-info-description"
         [value]="project().description || ''"
         (input)="onDescriptionChange($event)"
         rows="3"
@@ -68,10 +68,10 @@
 
     <!-- Color -->
     <div>
-      <label class="block text-sm font-medium text-slate-300 mb-3">Project Color</label>
-      <div class="flex flex-wrap gap-2">
+      <span class="block text-sm font-medium text-slate-300 mb-3">Project Color</span>
+      <div role="group" aria-label="Project Color" class="flex flex-wrap gap-2">
         @for (color of colors; track color) {
-          <button
+          <button [attr.aria-label]="'Choose color ' + color"
             type="button"
             class="w-8 h-8 rounded-lg transition-all duration-200 hover:scale-110"
             [class.ring-2]="project().color === color"

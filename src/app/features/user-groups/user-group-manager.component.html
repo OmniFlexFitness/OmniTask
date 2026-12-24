@@ -50,7 +50,7 @@
       <div class="flex flex-wrap gap-2 items-center">
         <span class="text-[10px] uppercase tracking-wider text-slate-400 mr-1">Color</span>
         @for (c of palette; track c) {
-          <button
+          <button [attr.aria-label]="'Choose color ' + c"
             type="button"
             class="w-6 h-6 rounded-full border-2 transition-transform"
             [class.border-white]="newColor() === c"
@@ -337,7 +337,7 @@
               <div class="flex gap-1 items-center">
                 <span class="text-[10px] uppercase tracking-wider text-slate-400 mr-1">Color</span>
                 @for (c of palette; track c) {
-                  <button
+                  <button [attr.aria-label]="'Choose color ' + c"
                     type="button"
                     class="w-5 h-5 rounded-full border-2 transition-transform"
                     [class.border-white]="g.color === c"

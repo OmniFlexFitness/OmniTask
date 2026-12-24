@@ -367,7 +367,7 @@
                     [totalSections]="projectSections().length"
                     [trigger]="menuTrigger"
                     [columnSettings]="getColumnSettings(section.id)"
-                    (close)="closeColumnMenu()"
+                    (closeRequested)="closeColumnMenu()"
                     (colorChanged)="handleColorChange($event)"
                     (nameChanged)="handleNameChange($event)"
                     (reorder)="handleReorder($event)"
@@ -443,12 +443,17 @@
                           ? getColorWithOpacity(section.color, 0.3)
                           : ''
                     "
+                    #taskCard role="group" tabindex="0"
+                    [attr.aria-label]="task.title"
+                    (keydown.enter)="$event.target === taskCard && taskCard.click()"
                     (click)="selectionMode() ? toggleTaskSelection(task.id) : taskClick.emit(task)"
                   >
                     <!-- Selection checkbox overlay -->
                     @if (selectionMode()) {
-                      <div class="absolute top-2 left-2 z-20" (click)="$event.stopPropagation()">
+                      <div class="absolute top-2 left-2 z-20">
                         <input
+                          (click)="$event.stopPropagation()"
+                          [attr.aria-label]="'Select ' + task.title"
                           type="checkbox"
                           class="w-4 h-4 rounded border-slate-500 bg-slate-800 text-purple-500 focus:ring-purple-500 focus:ring-offset-0 cursor-pointer"
                           [checked]="isSelected(task.id)"

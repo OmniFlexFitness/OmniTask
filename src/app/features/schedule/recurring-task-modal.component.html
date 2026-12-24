@@ -1,13 +1,10 @@
 <!-- Backdrop -->
     <div
-      class="fixed inset-0 bg-black/70  z-50 flex items-center justify-center p-4"
-      (click)="onBackdropClick($event)"
-    >
+      class="fixed inset-0 bg-black/70  z-50 flex items-center justify-center p-4">
       <!-- Modal -->
+      <button type="button" class="absolute inset-0" aria-label="Dismiss" (click)="onBackdropClick($event)"></button>
       <div
-        class="bg-[#0f1419] border border-white/10 rounded-2xl w-full max-w-md flex flex-col max-h-[90vh] shadow-2xl shadow-purple-500/10"
-        (click)="$event.stopPropagation()"
-      >
+        class="relative bg-[#0f1419] border border-white/10 rounded-2xl w-full max-w-md flex flex-col max-h-[90vh] shadow-2xl shadow-purple-500/10">
         <!-- Header -->
         <div class="flex items-center justify-between px-6 py-4 border-b border-white/10">
           <h2 class="text-lg font-bold text-white font-['Orbitron',sans-serif]">
@@ -15,7 +12,7 @@
           </h2>
           <button
             class="p-1 text-slate-400 hover:text-white transition-colors"
-            (click)="close.emit()"
+            (click)="closeRequested.emit()"
           >
             <svg
               xmlns="http://www.w3.org/2000/svg"
@@ -36,10 +33,10 @@
         <form [formGroup]="form" (ngSubmit)="onSubmit()" class="p-6 space-y-5 flex-1 overflow-y-auto">
           <!-- Title -->
           <div>
-            <label class="block text-xs font-medium text-slate-400 mb-1.5 uppercase tracking-wider"
+            <label for="recurring-task-modal-title" class="block text-xs font-medium text-slate-400 mb-1.5 uppercase tracking-wider"
               >Title</label
             >
-            <input
+            <input id="recurring-task-modal-title"
               formControlName="title"
               class="w-full bg-slate-800/60 border border-white/10 rounded-lg px-3 py-2.5 text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-purple-500/50 focus:border-purple-500/50 transition-all"
               placeholder="e.g. Morning standup"
@@ -48,10 +45,10 @@
 
           <!-- Time -->
           <div>
-            <label class="block text-xs font-medium text-slate-400 mb-1.5 uppercase tracking-wider"
+            <label for="recurring-task-modal-time" class="block text-xs font-medium text-slate-400 mb-1.5 uppercase tracking-wider"
               >Time</label
             >
-            <input
+            <input id="recurring-task-modal-time"
               type="time"
               formControlName="time"
               class="w-full bg-slate-800/60 border border-white/10 rounded-lg px-3 py-2.5 text-white focus:outline-none focus:ring-2 focus:ring-purple-500/50 focus:border-purple-500/50 transition-all [color-scheme:dark]"
@@ -60,10 +57,10 @@
 
           <!-- Description -->
           <div>
-            <label class="block text-xs font-medium text-slate-400 mb-1.5 uppercase tracking-wider"
+            <label for="recurring-task-modal-description-optional" class="block text-xs font-medium text-slate-400 mb-1.5 uppercase tracking-wider"
               >Description (optional)</label
             >
-            <textarea
+            <textarea id="recurring-task-modal-description-optional"
               formControlName="description"
               rows="2"
               class="w-full bg-slate-800/60 border border-white/10 rounded-lg px-3 py-2.5 text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-purple-500/50 focus:border-purple-500/50 transition-all resize-none"
@@ -73,12 +70,12 @@
 
           <!-- Color -->
           <div>
-            <label class="block text-xs font-medium text-slate-400 mb-1.5 uppercase tracking-wider"
-              >Color</label
+            <span class="block text-xs font-medium text-slate-400 mb-1.5 uppercase tracking-wider"
+              >Color</span
             >
-            <div class="flex gap-2 flex-wrap">
+            <div role="group" aria-label="Color" class="flex gap-2 flex-wrap">
               @for (color of colors; track color) {
-                <button
+                <button [attr.aria-label]="'Choose color ' + color"
                   type="button"
                   class="w-8 h-8 rounded-full border-2 transition-all hover:scale-110"
                   [style.background-color]="color"
@@ -94,10 +91,10 @@
 
           <!-- Reminders -->
           <div>
-            <label class="block text-xs font-medium text-slate-400 mb-2 uppercase tracking-wider"
-              >Reminders</label
+            <span class="block text-xs font-medium text-slate-400 mb-2 uppercase tracking-wider"
+              >Reminders</span
             >
-            <div class="space-y-2">
+            <div role="group" aria-label="Reminders" class="space-y-2">
               @for (reminder of availableReminders; track reminder.value) {
                 <label
                   class="flex items-center gap-3 p-2.5 rounded-lg border cursor-pointer transition-all hover:bg-white/5"
@@ -174,7 +171,7 @@
               <button
                 type="button"
                 class="px-4 py-2 text-sm text-slate-400 hover:text-white hover:bg-white/5 rounded-lg transition-colors"
-                (click)="close.emit()"
+                (click)="closeRequested.emit()"
               >
                 Cancel
               </button>

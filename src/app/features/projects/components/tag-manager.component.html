@@ -21,10 +21,10 @@
           />
 
           <div>
-            <label class="block text-xs text-slate-400 mb-2">Color</label>
-            <div class="flex flex-wrap gap-2">
+            <span class="block text-xs text-slate-400 mb-2">Color</span>
+            <div role="group" aria-label="Color" class="flex flex-wrap gap-2">
               @for (color of colors; track color) {
-                <button
+                <button [attr.aria-label]="'Choose color ' + color"
                   type="button"
                   class="w-6 h-6 rounded-full transition-transform hover:scale-110"
                   [class.ring-2]="newTagColor === color"
@@ -39,7 +39,7 @@
           <!-- Preview -->
           @if (newTagName.trim()) {
             <div>
-              <label class="block text-xs text-slate-400 mb-2">Preview</label>
+              <span class="block text-xs text-slate-400 mb-2">Preview</span>
               <span
                 class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium border"
                 [style.background-color]="newTagColor + '20'"

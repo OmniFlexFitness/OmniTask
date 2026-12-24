@@ -63,6 +63,9 @@
               @for (task of tasks(); track task.id) {
                 <div
                   class="group flex items-center gap-4 pl-2 pr-3 cursor-pointer"
+                  #scheduleRow role="group" tabindex="0"
+                  [attr.aria-label]="task.title"
+                  (keydown.enter)="$event.target === scheduleRow && scheduleRow.click()"
                   (click)="openEdit(task)"
                 >
                   <!-- Time label -->
@@ -176,7 +179,7 @@
       @if (showModal()) {
         <app-recurring-task-modal
           [editTask]="editingTask()"
-          (close)="closeModal()"
+          (closeRequested)="closeModal()"
           (saved)="closeModal()"
         />
       }

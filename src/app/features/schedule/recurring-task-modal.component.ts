@@ -1,4 +1,4 @@
-import { Component, input, output, signal, inject, ChangeDetectionStrategy } from '@angular/core';
+import { Component, input, output, inject, ChangeDetectionStrategy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ReactiveFormsModule, FormBuilder, Validators } from '@angular/forms';
 import {
@@ -17,7 +17,7 @@ import { ScheduleService } from '../../core/services/schedule.service';
 })
 export class RecurringTaskModalComponent {
   editTask = input<RecurringTask | null>(null);
-  close = output<void>();
+  closeRequested = output<void>();
   saved = output<void>();
 
   scheduleService = inject(ScheduleService);
@@ -90,7 +90,7 @@ export class RecurringTaskModalComponent {
     }
 
     this.saved.emit();
-    this.close.emit();
+    this.closeRequested.emit();
   }
 
   async onDelete() {
@@ -98,12 +98,12 @@ export class RecurringTaskModalComponent {
     if (!task) return;
     await this.scheduleService.deleteRecurringTask(task.id);
     this.saved.emit();
-    this.close.emit();
+    this.closeRequested.emit();
   }
 
   onBackdropClick(e: Event) {
     if (e.target === e.currentTarget) {
-      this.close.emit();
+      this.closeRequested.emit();
     }
   }
 }

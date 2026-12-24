@@ -297,7 +297,7 @@
                 </span>
                 <span class="font-mono text-xs text-slate-400">
                   {{ s.completed }} / {{ s.count }}
-                  @if (s.wipLimit != null && s.wipLimit > 0) {
+                  @if (s.wipLimit !== null && s.wipLimit !== undefined && s.wipLimit > 0) {
                     <span
                       class="ml-2"
                       [class.text-rose-400]="s.count > s.wipLimit!"

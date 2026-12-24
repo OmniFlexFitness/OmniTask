@@ -6,7 +6,6 @@ import {
   getDoc,
   updateDoc,
   query,
-  where,
   collectionData,
 } from '@angular/fire/firestore';
 import {
@@ -15,8 +14,7 @@ import {
   UserProfile,
   resolvePermissions,
 } from '../models/user.model';
-import { Observable, from, of } from 'rxjs';
-import { map } from 'rxjs/operators';
+import { Observable } from 'rxjs';
 
 @Injectable({
   providedIn: 'root',

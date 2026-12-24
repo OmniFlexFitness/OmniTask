@@ -1,6 +1,6 @@
 import { Component, input, output, ChangeDetectionStrategy, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { Project } from '../../../core/models/domain.model';
+import { Project, Task } from '../../../core/models/domain.model';
 import { SectionManagerComponent } from './section-manager.component';
 import { TagManagerComponent } from './tag-manager.component';
 import { CustomFieldManagerComponent } from './custom-field-manager/custom-field-manager.component';
@@ -98,11 +98,10 @@ export class ProjectSettingsPanelComponent {
     });
   }
 
-  private formatDate(value: unknown): string {
+  private formatDate(value: Task['dueDate']): string {
     if (!value) return '';
     try {
-      const anyVal = value as any;
-      const d: Date = anyVal?.toDate ? anyVal.toDate() : new Date(anyVal);
+      const d = typeof value === 'object' && 'toDate' in value ? value.toDate() : new Date(value);
       return Number.isNaN(d.getTime()) ? '' : d.toISOString();
     } catch {
       return '';

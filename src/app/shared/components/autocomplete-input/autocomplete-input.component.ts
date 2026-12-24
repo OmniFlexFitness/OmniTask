@@ -7,12 +7,11 @@ import {
   computed,
   ElementRef,
   viewChild,
-  HostListener,
   ChangeDetectionStrategy,
 } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { CdkOverlayOrigin, OverlayModule } from '@angular/cdk/overlay';
+import { OverlayModule } from '@angular/cdk/overlay';
 
 export interface AutocompleteOption {
   id: string;
@@ -40,7 +39,7 @@ export class AutocompleteInputComponent {
 
   optionSelected = output<AutocompleteOption | string>();
   valueChange = output<string>();
-  search = output<string>();
+  searchChanged = output<string>();
 
   inputEl = viewChild.required<ElementRef<HTMLInputElement>>('inputEl');
 
@@ -115,7 +114,7 @@ export class AutocompleteInputComponent {
     }
 
     // Always emit search event for predictive typing
-    this.search.emit(val);
+    this.searchChanged.emit(val);
 
     // If custom values allowed, emit immediately
     if (this.allowCustom()) {

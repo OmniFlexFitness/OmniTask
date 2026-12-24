@@ -22,10 +22,10 @@
         />
 
         <div>
-          <label class="block text-xs text-slate-400 mb-2">Color</label>
-          <div class="flex flex-wrap gap-2">
+          <span class="block text-xs text-slate-400 mb-2">Color</span>
+          <div role="group" aria-label="Color" class="flex flex-wrap gap-2">
             @for (color of colors; track color) {
-            <button
+            <button [attr.aria-label]="'Choose color ' + color"
               type="button"
               class="w-6 h-6 rounded-md transition-transform hover:scale-110"
               [class.ring-2]="newSectionColor === color"

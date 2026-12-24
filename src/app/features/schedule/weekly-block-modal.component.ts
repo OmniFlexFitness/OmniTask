@@ -1,4 +1,4 @@
-import { Component, input, output, signal, inject, ChangeDetectionStrategy } from '@angular/core';
+import { Component, input, output, inject, ChangeDetectionStrategy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ReactiveFormsModule, FormBuilder, Validators } from '@angular/forms';
 import { WeeklyBlock, SCHEDULE_COLORS, AVAILABLE_REMINDERS } from '../../core/models/domain.model';
@@ -20,7 +20,7 @@ export class WeeklyBlockModalComponent {
   /** Week date for one-time blocks (ISO Monday date) */
   currentWeekDate = input<string>('');
 
-  close = output<void>();
+  closeRequested = output<void>();
   saved = output<void>();
 
   scheduleService = inject(ScheduleService);
@@ -125,7 +125,7 @@ export class WeeklyBlockModalComponent {
     }
 
     this.saved.emit();
-    this.close.emit();
+    this.closeRequested.emit();
   }
 
   async onDelete() {
@@ -133,12 +133,12 @@ export class WeeklyBlockModalComponent {
     if (!block) return;
     await this.scheduleService.deleteWeeklyBlock(block.id);
     this.saved.emit();
-    this.close.emit();
+    this.closeRequested.emit();
   }
 
   onBackdropClick(e: Event) {
     if (e.target === e.currentTarget) {
-      this.close.emit();
+      this.closeRequested.emit();
     }
   }
 }

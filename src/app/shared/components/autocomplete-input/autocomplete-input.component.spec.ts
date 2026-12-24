@@ -58,7 +58,7 @@ describe('AutocompleteInputComponent', () => {
   });
 
   it('should handle input correctly', fakeAsync(() => {
-    spyOn(component.search, 'emit');
+    spyOn(component.searchChanged, 'emit');
     spyOn(component.valueChange, 'emit');
 
     component.onInput({ target: { value: 'Mango' } } as any);
@@ -68,7 +68,7 @@ describe('AutocompleteInputComponent', () => {
 
     // Test debounce
     tick(300);
-    expect(component.search.emit).toHaveBeenCalledWith('Mango');
+    expect(component.searchChanged.emit).toHaveBeenCalledWith('Mango');
     // valueChange should not be emitted unless allowCustom is true
   }));
 

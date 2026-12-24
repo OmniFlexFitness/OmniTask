@@ -1,3 +1,4 @@
+import type { CustomFieldValue } from '../../core/models/domain.model';
 import {
   Component,
   input,
@@ -14,28 +15,22 @@ import { TaskService } from '../../core/services/task.service';
 import { ProjectService } from '../../core/services/project.service';
 import { CustomFieldService } from '../../core/services/custom-field.service';
 import { ContactsService } from '../../core/services/contacts.service';
-import { Contact } from '../../core/models/contact.model';
 
 import {
   Task,
-  Project,
   Section,
   Subtask,
   CustomFieldDefinition,
   PointValue,
 } from '../../core/models/domain.model';
 import { toSignal, toObservable, takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { switchMap, of, map, startWith, debounceTime } from 'rxjs';
+import { switchMap, of, map, debounceTime } from 'rxjs';
 import {
-  AutocompleteInputComponent,
   AutocompleteOption,
 } from '../../shared/components/autocomplete-input/autocomplete-input.component';
-import { MarkdownEditorComponent } from '../../shared/components/markdown-editor/markdown-editor.component';
 import {
-  CustomSelectComponent,
   SelectOption,
 } from '../../shared/components/custom-select/custom-select.component';
-import { CustomDatePickerComponent } from '../../shared/components/custom-date-picker/custom-date-picker.component';
 import { BehaviorSubject } from 'rxjs';
 import { UserGroupMember } from '../../core/models/user-group.model';
 
@@ -75,7 +70,7 @@ export class TaskCreateModalComponent {
   initialDueDate = input<Date | null>(null);
 
   // Outputs
-  close = output<void>();
+  closeRequested = output<void>();
   created = output<Task>();
 
   // State
@@ -148,7 +143,7 @@ export class TaskCreateModalComponent {
   }
 
   sections = signal<Section[]>([]);
-  customFieldValues = signal<Record<string, any>>({});
+  customFieldValues = signal<Record<string, CustomFieldValue>>({});
   customFieldErrors = signal<Record<string, string>>({});
   selectedTags = signal<Set<string>>(new Set());
   pointValue = signal<PointValue | undefined>(undefined);
@@ -207,7 +202,7 @@ export class TaskCreateModalComponent {
       });
   }
 
-  updateCustomField(fieldId: string, value: any) {
+  updateCustomField(fieldId: string, value: CustomFieldValue) {
     const field = this.projectCustomFields().find((f: CustomFieldDefinition) => f.id === fieldId);
     if (!field) return;
 
@@ -229,7 +224,7 @@ export class TaskCreateModalComponent {
     this.customFieldValues.update((v) => ({ ...v, [fieldId]: value }));
   }
 
-  validateCustomFieldValue(field: any, value: any): string {
+  validateCustomFieldValue(field: CustomFieldDefinition, value: CustomFieldValue): string {
     // Return error message if validation fails, empty string otherwise
     let error = '';
 
@@ -381,7 +376,7 @@ export class TaskCreateModalComponent {
         // Backward compat: set assignedToId to first assignee
         assignedToId: assigneeIds[0] || undefined,
         assigneeName: assigneeNames[0] || undefined,
-        dueDate: dueDate as any,
+        dueDate,
         tags,
         customFieldValues: this.customFieldValues(),
         pointValue: this.pointValue(),
@@ -394,12 +389,12 @@ export class TaskCreateModalComponent {
       const newTask: Task = {
         id: ref.id,
         ...taskData,
-        createdAt: new Date() as any,
-        updatedAt: new Date() as any,
+        createdAt: new Date(),
+        updatedAt: new Date(),
       };
 
       this.created.emit(newTask);
-      this.close.emit();
+      this.closeRequested.emit();
     } catch (err) {
       console.error('Failed to create task:', err);
       const message =
@@ -412,7 +407,7 @@ export class TaskCreateModalComponent {
 
   onBackdropClick(e: Event) {
     if (e.target === e.currentTarget) {
-      this.close.emit();
+      this.closeRequested.emit();
     }
   }
 

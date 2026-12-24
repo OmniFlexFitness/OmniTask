@@ -2,6 +2,7 @@ import { Timestamp } from '@angular/fire/firestore';
 import type { AutomationRule } from './automation.model';
 
 type FirestoreDate = Timestamp | Date;
+export type CustomFieldValue = string | number | boolean | Date | null | string[];
 
 export type CustomFieldType =
   | 'text'
@@ -262,7 +263,7 @@ export interface Task {
   parentId?: string | null; // Indicates this task is a subtask of another task
   blockingIds?: string[]; // IDs of tasks this task blocks
   blockedByIds?: string[]; // IDs of tasks that block this task from being completed
-  customFieldValues?: Record<string, any>;
+  customFieldValues?: Record<string, CustomFieldValue>;
   /**
    * Per-task effort estimate. Shape is determined by the project's active
    * `pointScaleConfig` (numeric, PERT triple, T-shirt, animal, or per-factor

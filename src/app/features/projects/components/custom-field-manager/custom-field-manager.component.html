@@ -123,10 +123,10 @@
 
     <div class="space-y-4">
       <div>
-        <label class="block text-xs font-semibold text-slate-400 uppercase tracking-wider mb-1"
-          >Field Type</label
+        <span class="block text-xs font-semibold text-slate-400 uppercase tracking-wider mb-1"
+          >Field Type</span
         >
-        <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
+        <div role="group" aria-label="Field Type" class="grid grid-cols-2 sm:grid-cols-3 gap-2">
           @for (type of fieldTypes; track type.value) {
           <button
             type="button"
@@ -152,10 +152,10 @@
       </div>
 
       <div>
-        <label class="block text-xs font-semibold text-slate-400 uppercase tracking-wider mb-1"
+        <label for="custom-field-manager-field-name" class="block text-xs font-semibold text-slate-400 uppercase tracking-wider mb-1"
           >Field Name</label
         >
-        <input
+        <input id="custom-field-manager-field-name"
           type="text"
           [(ngModel)]="newFieldName"
           placeholder="e.g., Priority Score, Client Name..."
@@ -175,10 +175,10 @@
       <!-- Currency Extension -->
       @if (newFieldType() === 'currency') {
       <div>
-        <label class="block text-xs font-semibold text-slate-400 uppercase tracking-wider mb-1"
+        <label for="custom-field-manager-currency-symbol" class="block text-xs font-semibold text-slate-400 uppercase tracking-wider mb-1"
           >Currency Symbol</label
         >
-        <input
+        <input id="custom-field-manager-currency-symbol"
           type="text"
           [(ngModel)]="newFieldCurrency"
           placeholder="$"
@@ -190,10 +190,10 @@
       <!-- Options for Dropdowns/Status/Multi-select -->
       @if (newFieldType() === 'dropdown' || newFieldType() === 'status' || newFieldType() === 'multi-select') {
       <div>
-        <label class="block text-xs font-semibold text-slate-400 uppercase tracking-wider mb-1"
-          >Options</label
+        <span class="block text-xs font-semibold text-slate-400 uppercase tracking-wider mb-1"
+          >Options</span
         >
-        <div class="space-y-2">
+        <div role="group" aria-label="Options" class="space-y-2">
           @for (opt of newFieldOptions(); track opt.id) {
           <div class="flex items-center gap-2">
             <input
@@ -274,10 +274,10 @@
 
       <!-- Field Name -->
       <div>
-        <label class="block text-xs font-semibold text-slate-400 uppercase tracking-wider mb-1"
+        <label for="custom-field-manager-edit-name" class="block text-xs font-semibold text-slate-400 uppercase tracking-wider mb-1"
           >Field Name</label
         >
-        <input
+        <input id="custom-field-manager-edit-name"
           type="text"
           [ngModel]="editFieldName()"
           (ngModelChange)="editFieldName.set($event)"
@@ -296,10 +296,10 @@
       <!-- Currency Symbol (currency type only) -->
       @if (fieldToEdit()!.type === 'currency') {
       <div>
-        <label class="block text-xs font-semibold text-slate-400 uppercase tracking-wider mb-1"
+        <label for="custom-field-manager-edit-currency-symbol" class="block text-xs font-semibold text-slate-400 uppercase tracking-wider mb-1"
           >Currency Symbol</label
         >
-        <input
+        <input id="custom-field-manager-edit-currency-symbol"
           type="text"
           [ngModel]="editFieldCurrency()"
           (ngModelChange)="editFieldCurrency.set($event)"
@@ -312,10 +312,10 @@
       <!-- Options (dropdown / status / multi-select only) -->
       @if (fieldToEdit()!.type === 'dropdown' || fieldToEdit()!.type === 'status' || fieldToEdit()!.type === 'multi-select') {
       <div>
-        <label class="block text-xs font-semibold text-slate-400 uppercase tracking-wider mb-1"
-          >Options</label
+        <span class="block text-xs font-semibold text-slate-400 uppercase tracking-wider mb-1"
+          >Options</span
         >
-        <div class="space-y-2">
+        <div role="group" aria-label="Options" class="space-y-2">
           @for (opt of editFieldOptions(); track opt.id) {
           <div class="flex items-center gap-2">
             <input
@@ -390,13 +390,10 @@
   <!-- Unlink Confirmation Modal -->
   @if (fieldToDelete()) {
   <div
-    class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/80 "
-    (click)="fieldToDelete.set(null)"
-  >
+    class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/80 ">
+    <button type="button" class="absolute inset-0" aria-label="Dismiss" (click)="fieldToDelete.set(null)"></button>
     <div
-      class="w-full max-w-md bg-slate-900 border border-white/10 rounded-2xl p-6 shadow-2xl"
-      (click)="$event.stopPropagation()"
-    >
+      class="relative w-full max-w-md bg-slate-900 border border-white/10 rounded-2xl p-6 shadow-2xl">
       <div class="flex items-center gap-3 mb-4">
         <div class="p-2 rounded-full bg-rose-500/20">
           <svg

@@ -50,7 +50,7 @@ export class ProjectFormModalComponent implements OnInit {
   editProject = input<Project | null>(null);
 
   // Outputs
-  close = output<void>();
+  closeRequested = output<void>();
   saved = output<Project>();
 
   // Color options
@@ -89,7 +89,7 @@ export class ProjectFormModalComponent implements OnInit {
 
   onOverlayClick(event: MouseEvent) {
     if (event.target === event.currentTarget) {
-      this.close.emit();
+      this.closeRequested.emit();
     }
   }
 
@@ -222,7 +222,7 @@ export class ProjectFormModalComponent implements OnInit {
         }
       }
 
-      this.close.emit();
+      this.closeRequested.emit();
     } catch (error) {
       console.error('Failed to save project:', error);
       this.iconError.set('Failed to save project. Please try again.');

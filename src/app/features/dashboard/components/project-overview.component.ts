@@ -346,7 +346,6 @@ export class ProjectOverviewComponent {
 
   // ---------- Upcoming & recent activity ----------
   upcomingTasks = computed(() => {
-    const now = new Date();
     return this.tasks()
       .filter((t) => t.status !== 'done' && t.dueDate)
       .map((t) => ({ task: t, due: this.toDate(t.dueDate!) }))

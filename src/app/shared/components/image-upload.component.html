@@ -5,6 +5,9 @@
         [style.border-color]="uploading() ? 'rgba(0, 210, 255, 0.4)' : 'rgba(224, 64, 251, 0.4)'"
         [style.width]="width()"
         [style.height]="height()"
+        role="button" tabindex="0"
+        (keydown.enter)="fileInput.click()"
+        (keydown.space)="$event.preventDefault(); fileInput.click()"
         (click)="fileInput.click()"
       >
         <!-- Current Image or Placeholder -->

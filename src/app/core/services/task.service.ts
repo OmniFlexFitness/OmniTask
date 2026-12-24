@@ -5,7 +5,6 @@ import {
   addDoc,
   doc,
   updateDoc,
-  deleteDoc,
   deleteField,
   query,
   where,
@@ -15,7 +14,6 @@ import {
   writeBatch,
   DocumentReference,
   getDoc,
-  Timestamp,
 } from '@angular/fire/firestore';
 import { Task, Section } from '../models/domain.model';
 import { Observable, firstValueFrom, combineLatest, of } from 'rxjs';
@@ -570,7 +568,7 @@ export class TaskService {
   /**
    * Update an existing task
    */
-  async updateTask(id: string, data: Partial<Task>, googleTaskListId?: string): Promise<void> {
+  async updateTask(id: string, data: Partial<Task>, _googleTaskListId?: string): Promise<void> {
     this.loading.set(true);
     this.error.set(null);
 
@@ -704,7 +702,7 @@ export class TaskService {
    * Delete a task and all of its subtasks using batch deletion.
    * Uses BFS with a visited-set to prevent infinite loops from parentId cycles.
    */
-  async deleteTask(id: string, googleTaskListId?: string): Promise<void> {
+  async deleteTask(id: string, _googleTaskListId?: string): Promise<void> {
     this.loading.set(true);
     this.error.set(null);
 

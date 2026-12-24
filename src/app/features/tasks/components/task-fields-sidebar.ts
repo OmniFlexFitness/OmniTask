@@ -1,6 +1,7 @@
-import { Component, input, output, ChangeDetectionStrategy, computed } from '@angular/core';
+import type { CustomFieldValue } from '../../../core/models/domain.model';
+import { Component, input, output, ChangeDetectionStrategy } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { ReactiveFormsModule, FormGroup, FormControl } from '@angular/forms';
+import { ReactiveFormsModule, FormGroup } from '@angular/forms';
 import {
   AutocompleteInputComponent,
   AutocompleteOption,
@@ -10,7 +11,7 @@ import {
   SelectOption,
 } from '../../../shared/components/custom-select/custom-select.component';
 import { CustomDatePickerComponent } from '../../../shared/components/custom-date-picker/custom-date-picker.component';
-import { Task, CustomFieldDefinition } from '../../../core/models/domain.model';
+import { CustomFieldDefinition } from '../../../core/models/domain.model';
 import { GroupPickerComponent } from '../../../shared/components/group-picker/group-picker.component';
 import { UserGroupMember } from '../../../core/models/user-group.model';
 
@@ -40,7 +41,7 @@ export class TaskFieldsSidebarComponent {
   sectionOptions = input.required<SelectOption[]>();
 
   projectCustomFields = input.required<CustomFieldDefinition[]>();
-  customFieldValues = input.required<Record<string, any>>();
+  customFieldValues = input.required<Record<string, CustomFieldValue>>();
 
   assigneeSearch = output<string>();
   assigneeSelected = output<AutocompleteOption | string>();
@@ -48,9 +49,14 @@ export class TaskFieldsSidebarComponent {
   notifyAssigneesChange = output<boolean>();
   applyGroup = output<UserGroupMember[]>();
 
-  customFieldUpdated = output<{ fieldId: string; value: any }>();
+  customFieldUpdated = output<{ fieldId: string; value: CustomFieldValue }>();
 
   autoSave = output<void>();
+
+  dateFieldValue(fieldId: string): Date | string | null {
+    const value = this.customFieldValues()[fieldId];
+    return typeof value === 'string' || value instanceof Date ? value : null;
+  }
 
   onNotifyAssigneesChange(event: Event): void {
     const input = event.target as HTMLInputElement;

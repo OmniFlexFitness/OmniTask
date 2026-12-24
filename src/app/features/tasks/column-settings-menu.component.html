@@ -9,7 +9,7 @@
         [cdkConnectedOverlayPush]="true"
         [cdkConnectedOverlayFlexibleDimensions]="true"
         [cdkConnectedOverlayViewportMargin]="16"
-        (backdropClick)="close.emit()"
+        (backdropClick)="closeRequested.emit()"
       >
         <div
           class="column-settings-panel w-[90vw] max-w-[380px] overflow-y-auto bg-slate-900 border border-white/20 rounded-xl shadow-2xl scrollbar-thin scrollbar-thumb-slate-700 scrollbar-track-transparent pointer-events-auto"
@@ -22,7 +22,7 @@
               </h3>
               <button
                 class="text-slate-400 hover:text-white transition-colors"
-                (click)="close.emit()"
+                (click)="closeRequested.emit()"
               >
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
@@ -44,8 +44,8 @@
 
           <!-- Section Name Edit -->
           <div class="px-4 py-3 border-b border-white/5">
-            <label class="block text-xs text-slate-400 mb-1.5">Column Name</label>
-            <div class="flex gap-2">
+            <span class="block text-xs text-slate-400 mb-1.5">Column Name</span>
+            <div role="group" aria-label="Column Name" class="flex gap-2">
               <input
                 type="text"
                 [(ngModel)]="editedName"
@@ -65,8 +65,8 @@
 
           <!-- Color Picker -->
           <div class="px-4 py-3 border-b border-white/5">
-            <label class="block text-xs text-slate-400 mb-2">Column Color</label>
-            <div class="grid grid-cols-5 gap-2">
+            <span class="block text-xs text-slate-400 mb-2">Column Color</span>
+            <div role="group" aria-label="Column Color" class="grid grid-cols-5 gap-2">
               @for (color of colors; track color.value) {
                 <button
                   class="w-8 h-8 rounded-lg transition-all duration-200 relative group"
@@ -106,8 +106,8 @@
 
           <!-- Reorder Section -->
           <div class="px-4 py-3 border-b border-white/5">
-            <label class="block text-xs text-slate-400 mb-2">Reorder Column</label>
-            <div class="flex gap-2">
+            <span class="block text-xs text-slate-400 mb-2">Reorder Column</span>
+            <div role="group" aria-label="Reorder Column" class="flex gap-2">
               <button
                 class="flex-1 flex items-center justify-center gap-1.5 px-3 py-2 bg-slate-800/60 rounded-lg text-xs text-slate-300 hover:bg-slate-700/60 hover:text-white transition-all border border-white/5 disabled:opacity-40 disabled:cursor-not-allowed"
                 [disabled]="!canMoveLeft()"
@@ -156,8 +156,8 @@
           <!-- Display Options -->
           @if (isDoneColumn()) {
             <div class="px-4 py-3 border-b border-white/5">
-              <label class="block text-xs text-slate-400 mb-2">Completed Tasks</label>
-              <div class="space-y-2">
+              <span class="block text-xs text-slate-400 mb-2">Completed Tasks</span>
+              <div role="group" aria-label="Completed Tasks" class="space-y-2">
                 <label class="flex items-center gap-3 cursor-pointer group">
                   <input
                     type="checkbox"
@@ -178,8 +178,8 @@
 
           <!-- Additional Display Options -->
           <div class="px-4 py-3 border-b border-white/5">
-            <label class="block text-xs text-slate-400 mb-2">Display Options</label>
-            <div class="space-y-2.5">
+            <span class="block text-xs text-slate-400 mb-2">Display Options</span>
+            <div role="group" aria-label="Display Options" class="space-y-2.5">
               <label class="flex items-center gap-3 cursor-pointer group">
                 <input
                   type="checkbox"
@@ -207,8 +207,8 @@
 
           <!-- Task Limit -->
           <div class="px-4 py-3 border-b border-white/5">
-            <label class="block text-xs text-slate-400 mb-2">Work-in-Progress Limit</label>
-            <div class="flex items-center gap-3">
+            <span class="block text-xs text-slate-400 mb-2">Work-in-Progress Limit</span>
+            <div role="group" aria-label="Work-in-Progress Limit" class="flex items-center gap-3">
               <select
                 [(ngModel)]="selectedTaskLimit"
                 (ngModelChange)="updateTaskLimit($event)"

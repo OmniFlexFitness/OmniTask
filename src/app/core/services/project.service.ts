@@ -19,7 +19,6 @@ import {
   Project,
   Section,
   DEFAULT_SECTIONS,
-  CustomFieldDefinition,
   PointScaleConfig,
   Tag,
 } from '../models/domain.model';
@@ -159,7 +158,6 @@ export class ProjectService {
    * Get project as observable (for real-time updates)
    */
   getProject$(id: string): Observable<Project | null> {
-    const docRef = doc(this.firestore, `projects/${id}`);
     return runInInjectionContext(this.injector, () => {
       return collectionData(
         query(collection(this.firestore, 'projects'), where('__name__', '==', id)),
@@ -185,7 +183,7 @@ export class ProjectService {
       this.permissions.requirePermission('canCreateProjects');
 
       // Create default sections with unique IDs
-      const sections: Section[] = DEFAULT_SECTIONS.map((s, i) => ({
+      const sections: Section[] = DEFAULT_SECTIONS.map((s) => ({
         ...s,
         id: crypto.randomUUID(),
       }));
@@ -220,7 +218,13 @@ export class ProjectService {
   /**
    * Update a project
    */
-  async updateProject(id: string, data: Partial<Project>): Promise<void> {
+  async updateProject(
+    id: string,
+    data: Partial<Omit<Project, 'syncStatus' | 'googleTaskListId'>> & {
+      syncStatus?: Project['syncStatus'] | null;
+      googleTaskListId?: string | null;
+    },
+  ): Promise<void> {
     this.loading.set(true);
     this.error.set(null);
 

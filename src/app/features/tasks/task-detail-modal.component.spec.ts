@@ -121,7 +121,7 @@ describe('TaskDetailModalComponent', () => {
   });
 
   it('should emit close on backdrop click', () => {
-    spyOn(component.close, 'emit');
+    spyOn(component.closeRequested, 'emit');
     const ev = { target: 1, currentTarget: 1 } as any;
 
     if ((component as any).onBackdropClick) {
@@ -130,6 +130,6 @@ describe('TaskDetailModalComponent', () => {
       (component as any).onExampleClick(ev);
     }
 
-    expect(component.close.emit).toHaveBeenCalled();
+    expect(component.closeRequested.emit).toHaveBeenCalled();
   });
 });

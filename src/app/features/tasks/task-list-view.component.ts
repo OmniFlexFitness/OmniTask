@@ -370,7 +370,9 @@ export class TaskListViewComponent {
       case 'currency':
         return `${field.currencySymbol || '$'}${val}`;
       case 'date':
-        return this.formatDate(val);
+        return typeof val === 'string' || typeof val === 'number' || val instanceof Date
+          ? this.formatDate(val)
+          : '-';
       case 'checkbox':
         return val ? 'Yes' : 'No';
       case 'multi-select':

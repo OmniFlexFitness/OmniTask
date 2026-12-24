@@ -22,18 +22,18 @@ describe('CustomDatePickerComponent', () => {
 
   it('should write value via CVA', () => {
     component.writeValue('2023-05-15');
-    expect(component.value()?.getFullYear()).toBe(2023);
-    expect(component.value()?.getMonth()).toBe(4); // 0-indexed
-    expect(component.value()?.getDate()).toBe(15);
+    expect(component.selectedDate()?.getFullYear()).toBe(2023);
+    expect(component.selectedDate()?.getMonth()).toBe(4); // 0-indexed
+    expect(component.selectedDate()?.getDate()).toBe(15);
   });
 
   it('should clear value', () => {
     spyOn(component.valueChange, 'emit');
     component.writeValue('2023-05-15');
-    expect(component.value()).toBeTruthy();
+    expect(component.selectedDate()).toBeTruthy();
 
     component.clear();
-    expect(component.value()).toBeNull();
+    expect(component.selectedDate()).toBeNull();
     expect(component.valueChange.emit).toHaveBeenCalledWith(null);
   });
 
@@ -42,7 +42,7 @@ describe('CustomDatePickerComponent', () => {
     const date = new Date(2023, 4, 15);
 
     component.selectDate(date);
-    expect(component.value()?.getTime()).toBe(date.getTime());
+    expect(component.selectedDate()?.getTime()).toBe(date.getTime());
     expect(component.valueChange.emit).toHaveBeenCalledWith('2023-05-15');
     expect(component.isOpen()).toBeFalse();
   });

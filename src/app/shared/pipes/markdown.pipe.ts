@@ -10,8 +10,6 @@ import DOMPurify from 'dompurify';
  */
 
 // Configure marked with GFM + Obsidian extensions
-const calloutRegex =
-  /^<blockquote>\s*<p>\[!(NOTE|TIP|WARNING|IMPORTANT|CAUTION|INFO|DANGER|BUG|EXAMPLE|QUOTE|FAQ|SUCCESS|FAILURE|ABSTRACT|TODO)\](?:\s*(.*?))?\s*<\/p>/i;
 
 const calloutIcons: Record<string, string> = {
   NOTE: '📝',

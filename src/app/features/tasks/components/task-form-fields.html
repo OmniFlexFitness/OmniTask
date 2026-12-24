@@ -1,10 +1,10 @@
 <div [formGroup]="form()" class="space-y-3">
   <!-- Title -->
   <div>
-    <label class="block text-[10px] font-semibold text-slate-400 uppercase tracking-widest mb-1">
+    <label for="task-form-fields-task-name" class="block text-[10px] font-semibold text-slate-400 uppercase tracking-widest mb-1">
       Task Name *
     </label>
-    <input
+    <input id="task-form-fields-task-name"
       type="text"
       formControlName="title"
       placeholder="What needs to be done?"
@@ -18,9 +18,9 @@
 
   <!-- Description -->
   <div>
-    <label class="block text-[10px] font-semibold text-slate-400 uppercase tracking-widest mb-1">
+    <span class="block text-[10px] font-semibold text-slate-400 uppercase tracking-widest mb-1">
       Description
-    </label>
+    </span>
     <app-markdown-editor
       [value]="form().value.description || ''"
       [rows]="2"
@@ -35,12 +35,12 @@
     <!-- Priority -->
     <div>
       <div class="flex items-center justify-between mb-1">
-        <label class="text-[10px] font-semibold text-slate-400 uppercase tracking-widest">
+        <label for="task-form-fields-priority" class="text-[10px] font-semibold text-slate-400 uppercase tracking-widest">
           Priority
         </label>
         <ng-content select="[priority-actions]"></ng-content>
       </div>
-      <app-custom-select
+      <app-custom-select controlId="task-form-fields-priority"
         formControlName="priority"
         [options]="priorityOptions()"
         placeholder="Select priority"
@@ -50,12 +50,12 @@
     <!-- Due Date -->
     <div>
       <div class="flex items-center justify-between mb-1">
-        <label class="text-[10px] font-semibold text-slate-400 uppercase tracking-widest">
+        <label for="task-form-fields-due-date" class="text-[10px] font-semibold text-slate-400 uppercase tracking-widest">
           Due Date
         </label>
         <ng-content select="[due-date-actions]"></ng-content>
       </div>
-      <app-custom-date-picker
+      <app-custom-date-picker controlId="task-form-fields-due-date"
         formControlName="dueDate"
         placeholder="mm/dd/yyyy"
       ></app-custom-date-picker>
@@ -64,10 +64,10 @@
 
   <!-- Section (for Board view) -->
   <div [class.hidden]="sectionOptions().length <= 1">
-    <label class="block text-[10px] font-semibold text-slate-400 uppercase tracking-widest mb-1">
+    <label for="task-form-fields-section" class="block text-[10px] font-semibold text-slate-400 uppercase tracking-widest mb-1">
       Section
     </label>
-    <app-custom-select
+    <app-custom-select controlId="task-form-fields-section"
       formControlName="sectionId"
       [options]="sectionOptions()"
       placeholder="Select a section"
@@ -77,9 +77,9 @@
   <!-- Assignees -->
   <div>
     <div class="flex items-center justify-between mb-1">
-      <label class="block text-[10px] font-semibold text-slate-400 uppercase tracking-widest">
+      <span class="block text-[10px] font-semibold text-slate-400 uppercase tracking-widest">
         Assignees
-      </label>
+      </span>
       <app-group-picker
         [label]="'Add group'"
         [compact]="true"
@@ -94,7 +94,7 @@
             class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-medium bg-cyan-500/10 border border-cyan-500/20 text-cyan-300"
           >
             @if (assignee.avatar) {
-              <img [src]="assignee.avatar" class="w-3.5 h-3.5 rounded-full" referrerpolicy="no-referrer" />
+              <img alt="" [src]="assignee.avatar" class="w-3.5 h-3.5 rounded-full" referrerpolicy="no-referrer" />
             } @else {
               <span
                 class="w-3.5 h-3.5 rounded-full flex items-center justify-center text-[8px] text-white font-bold"
@@ -120,7 +120,7 @@
       [value]="''"
       [allowCustom]="false"
       placeholder="Search contacts to add..."
-      (search)="assigneeSearch.emit($event)"
+      (searchChanged)="assigneeSearch.emit($event)"
       (optionSelected)="assigneeSelected.emit($event)"
     ></app-autocomplete-input>
   </div>

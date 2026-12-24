@@ -85,7 +85,7 @@ export class ProjectGoogleTasksSyncComponent implements OnInit {
     const newValue = !this.project().syncEnabled;
     try {
       // Build update object without undefined values (Firestore rejects undefined)
-      const updateData: Record<string, any> = { syncEnabled: newValue };
+      const updateData: Parameters<ProjectService['updateProject']>[1] = { syncEnabled: newValue };
       if (newValue) {
         updateData['syncStatus'] = 'pending';
       } else {
@@ -168,7 +168,7 @@ export class ProjectGoogleTasksSyncComponent implements OnInit {
     const taskListId = (event.target as HTMLSelectElement).value;
     try {
       // Build update object without undefined values (Firestore rejects undefined)
-      const updateData: Record<string, any> = {};
+      const updateData: Parameters<ProjectService['updateProject']>[1] = {};
       if (taskListId) {
         updateData['googleTaskListId'] = taskListId;
         updateData['syncStatus'] = 'pending';
@@ -201,7 +201,7 @@ export class ProjectGoogleTasksSyncComponent implements OnInit {
       const lastSyncDate = lastSyncAt
         ? lastSyncAt instanceof Date
           ? lastSyncAt
-          : (lastSyncAt as any).toDate?.() || new Date(0)
+          : lastSyncAt.toDate?.() || new Date(0)
         : undefined;
 
       // Pull tasks from Google Tasks to OmniTask (reverse sync)
@@ -261,9 +261,9 @@ export class ProjectGoogleTasksSyncComponent implements OnInit {
       try {
         await this.projectService.updateProject(this.project().id, {
           syncEnabled: false,
-          googleTaskListId: null as any,
-          syncStatus: null as any,
-        } as any);
+          googleTaskListId: null,
+          syncStatus: null,
+        });
         this.projectChanged.emit();
         this.googleTaskLists.set([]);
       } catch (error) {

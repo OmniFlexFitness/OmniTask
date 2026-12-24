@@ -115,7 +115,7 @@ export class DashboardComponent {
     this.selectedProjectId.set(project.id);
   }
 
-  onProjectSaved(project: Project) {
+  onProjectSaved(_project: Project) {
     this.editProjectModal.set(null);
   }
 
@@ -132,7 +132,7 @@ export class DashboardComponent {
     this.createModalDueDate.set(null);
   }
 
-  onTaskCreated(task: Task) {
+  onTaskCreated(_task: Task) {
     // Firestore subscription handles the list update
     // Optionally open the task detail for further edits
     // this.openTask.set(task);
@@ -142,11 +142,11 @@ export class DashboardComponent {
     this.openTask.set(task);
   }
 
-  onTaskUpdated(task: Task) {
+  onTaskUpdated(_task: Task) {
     // Optimistic update if needed, but Firestore subscription handles it.
   }
 
-  onTaskDeleted(taskId: string) {
+  onTaskDeleted(_taskId: string) {
     this.openTask.set(null);
   }
 

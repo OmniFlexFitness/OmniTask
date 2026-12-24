@@ -78,7 +78,7 @@ export class WeeklyScheduleComponent {
     });
   }
 
-  getBlockTopOffset(block: WeeklyBlock, hour: number): number {
+  getBlockTopOffset(block: WeeklyBlock, _hour: number): number {
     const startM = parseInt(block.startTime.split(':')[1], 10);
     return (startM / 60) * 48; // 48px per hour
   }

@@ -1,4 +1,4 @@
-import { Component, input, output, computed, signal, inject, ChangeDetectionStrategy } from '@angular/core';
+import { Component, input, output, computed, signal, ChangeDetectionStrategy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { PointScaleConfig, Task } from '../../core/models/domain.model';
 import { PointValueBadgeComponent } from './components/point-value-badge';
@@ -99,8 +99,9 @@ export class TaskCalendarViewComponent {
   getTasksForDate(date: Date): Task[] {
     return this.tasks().filter(task => {
       if (!task.dueDate) return false;
-      const dateVal: any = task.dueDate;
-      const tDate = dateVal.toDate ? dateVal.toDate() : new Date(dateVal);
+      const tDate = typeof task.dueDate === 'object' && 'toDate' in task.dueDate
+        ? task.dueDate.toDate()
+        : new Date(task.dueDate);
       return tDate.getDate() === date.getDate() &&
              tDate.getMonth() === date.getMonth() &&
              tDate.getFullYear() === date.getFullYear();

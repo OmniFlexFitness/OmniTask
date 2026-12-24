@@ -1,64 +1,125 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { Component, input, output } from '@angular/core';
+import { ChangeDetectionStrategy, Component, input, output } from '@angular/core';
 import { ProjectSettingsPanelComponent } from './project-settings-panel.component';
 import { Project } from '../../../core/models/domain.model';
 
 // Mock child components
-@Component({ selector: 'app-project-basic-info', standalone: true, template: '' })
+@Component({
+  selector: 'app-project-basic-info',
+  standalone: true,
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: '',
+})
 class MockProjectBasicInfo {
   project = input<Project>();
   projectChanged = output<void>();
 }
 
-@Component({ selector: 'app-section-manager', standalone: true, template: '' })
+@Component({
+  selector: 'app-section-manager',
+  standalone: true,
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: '',
+})
 class MockSectionManager {
   projectId = input<string>();
   sections = input<any[]>();
   sectionsChanged = output<void>();
 }
 
-@Component({ selector: 'app-tag-manager', standalone: true, template: '' })
+@Component({
+  selector: 'app-tag-manager',
+  standalone: true,
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: '',
+})
 class MockTagManager {
   projectId = input<string>();
   tags = input<any[]>();
   tagsChanged = output<void>();
 }
 
-@Component({ selector: 'app-custom-field-manager', standalone: true, template: '' })
+@Component({
+  selector: 'app-custom-field-manager',
+  standalone: true,
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: '',
+})
 class MockCustomFieldManager {
   project = input<Project>();
 }
 
-@Component({ selector: 'app-project-member-manager', standalone: true, template: '' })
+@Component({
+  selector: 'app-project-member-manager',
+  standalone: true,
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: '',
+})
 class MockProjectMemberManager {
   project = input<Project>();
 }
 
-@Component({ selector: 'app-project-google-tasks-sync', standalone: true, template: '' })
+@Component({
+  selector: 'app-project-google-tasks-sync',
+  standalone: true,
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: '',
+})
 class MockProjectGoogleTasksSync {
   project = input<Project>();
   projectChanged = output<void>();
 }
 
-@Component({ selector: 'app-project-google-sheets-sync', standalone: true, template: '' })
+@Component({
+  selector: 'app-project-google-calendar-sync',
+  standalone: true,
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: '',
+})
+class MockProjectGoogleCalendarSync {
+  project = input<Project>();
+  projectChanged = output<void>();
+}
+
+@Component({
+  selector: 'app-project-google-sheets-sync',
+  standalone: true,
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: '',
+})
 class MockProjectGoogleSheetsSync {
   project = input<Project>();
   projectChanged = output<void>();
 }
 
-@Component({ selector: 'app-point-scale-manager', standalone: true, template: '' })
+@Component({
+  selector: 'app-point-scale-manager',
+  standalone: true,
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: '',
+})
 class MockPointScaleManager {
   project = input<Project>();
   projectChanged = output<void>();
 }
 
-@Component({ selector: 'app-project-automation-panel', standalone: true, template: '' })
+@Component({
+  selector: 'app-project-automation-panel',
+  standalone: true,
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: '',
+})
 class MockProjectAutomationPanel {
   project = input<Project>();
   projectChanged = output<void>();
 }
 
-@Component({ selector: 'app-project-danger-zone', standalone: true, template: '' })
+@Component({
+  selector: 'app-project-danger-zone',
+  standalone: true,
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: '',
+})
 class MockProjectDangerZone {
   project = input<Project>();
   projectChanged = output<void>();
@@ -97,6 +158,7 @@ describe('ProjectSettingsPanelComponent', () => {
             MockCustomFieldManager,
             MockProjectMemberManager,
             MockProjectGoogleTasksSync,
+            MockProjectGoogleCalendarSync,
             MockProjectGoogleSheetsSync,
             MockPointScaleManager,
             MockProjectAutomationPanel,

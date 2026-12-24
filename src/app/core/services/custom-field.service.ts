@@ -58,9 +58,9 @@ export class CustomFieldService {
       const docRef = await addDoc(fieldsCol, payload);
       this.error.set(null);
       return docRef.id;
-    } catch (err: any) {
+    } catch (err) {
       console.error('Failed to create custom field:', err);
-      this.error.set(err.message || 'Failed to create field');
+      this.error.set('Failed to create field');
       return null;
     } finally {
       this.loading.set(false);
@@ -85,9 +85,9 @@ export class CustomFieldService {
         updatedAt: Timestamp.now(),
       });
       this.error.set(null);
-    } catch (err: any) {
+    } catch (err) {
       console.error('Failed to update custom field:', err);
-      this.error.set(err.message || 'Failed to update field');
+      this.error.set('Failed to update field');
     } finally {
       this.loading.set(false);
     }
@@ -105,9 +105,9 @@ export class CustomFieldService {
       const fieldDoc = doc(this.firestore, `users/${uid}/customFields/${fieldId}`);
       await deleteDoc(fieldDoc);
       this.error.set(null);
-    } catch (err: any) {
+    } catch (err) {
       console.error('Failed to delete custom field:', err);
-      this.error.set(err.message || 'Failed to delete field');
+      this.error.set('Failed to delete field');
     } finally {
       this.loading.set(false);
     }

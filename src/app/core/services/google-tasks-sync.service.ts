@@ -1,3 +1,4 @@
+import type { Section } from '../models/domain.model';
 import { Injectable, inject } from '@angular/core';
 import {
   Firestore,
@@ -158,18 +159,16 @@ export class GoogleTasksSyncService {
     let added = 0;
     let updated = 0;
     let pushed = 0;
-    let linked = 0; // Track tasks linked by title match
 
     // Build maps for matching - get ALL tasks in the project
     const allTasksQuery = query(this.tasksCollection, where('projectId', '==', projectId));
     const allTasksSnapshot = await getDocs(allTasksQuery);
 
     // Get project sections to map status to sectionId for new tasks
-    const projectDocRef = doc(this.firestore, `projects/${projectId}`);
     const projectDoc = await getDocs(
       query(collection(this.firestore, 'projects'), where('__name__', '==', projectId)),
     );
-    let sections: any[] = [];
+    let sections: Section[] = [];
     if (!projectDoc.empty) {
       sections = projectDoc.docs[0].data()['sections'] || [];
     }
@@ -240,7 +239,6 @@ export class GoogleTasksSyncService {
             // Use Google's timestamp so next sync doesn't overwrite Google's potentially newer data
             updatedAt: googleUpdated,
           });
-          linked++;
           // Remove from title map to prevent re-matching
           tasksByTitle.delete(normalizedGoogleTitle);
         } else {

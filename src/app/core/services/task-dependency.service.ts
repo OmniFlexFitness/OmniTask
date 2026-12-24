@@ -1,7 +1,6 @@
 import { Injectable, inject } from '@angular/core';
-import { Firestore, doc, getDoc, writeBatch } from '@angular/fire/firestore';
+import { Firestore, doc, writeBatch } from '@angular/fire/firestore';
 import { TaskService } from './task.service';
-import { Task } from '../models/domain.model';
 
 /** Maximum number of hops allowed in cycle detection to avoid excessive reads */
 const MAX_CYCLE_DETECTION_DEPTH = 50;

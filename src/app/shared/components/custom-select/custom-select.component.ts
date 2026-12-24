@@ -1,5 +1,6 @@
 import {
   Component,
+  ChangeDetectionStrategy,
   forwardRef,
   input,
   signal,
@@ -22,6 +23,7 @@ export interface SelectOption {
 @Component({
   selector: 'app-custom-select',
   standalone: true,
+  changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [CommonModule],
   providers: [
     {
@@ -34,6 +36,7 @@ export interface SelectOption {
     <div class="relative w-full" [class.opacity-50]="disabled()">
       <!-- Trigger -->
       <button
+        [attr.id]="controlId()"
         type="button"
         (click)="toggleOpen()"
         [disabled]="disabled()"
@@ -161,6 +164,7 @@ export interface SelectOption {
   ],
 })
 export class CustomSelectComponent implements ControlValueAccessor {
+  controlId = input<string>();
   options = input.required<SelectOption[]>();
   placeholder = input<string>('Select an option');
 
@@ -177,8 +181,8 @@ export class CustomSelectComponent implements ControlValueAccessor {
     return this.options().find((o) => o.value === val) || null;
   });
 
-  onChange: any = () => {};
-  onTouch: any = () => {};
+  onChange: (value: string) => void = () => {};
+  onTouch: () => void = () => {};
 
   @HostListener('document:click', ['$event'])
   clickout(event: Event) {
@@ -207,15 +211,15 @@ export class CustomSelectComponent implements ControlValueAccessor {
   }
 
   // ControlValueAccessor methods
-  writeValue(obj: any): void {
+  writeValue(obj: string | null): void {
     this.value.set(obj);
   }
 
-  registerOnChange(fn: any): void {
+  registerOnChange(fn: (value: string) => void): void {
     this.onChange = fn;
   }
 
-  registerOnTouched(fn: any): void {
+  registerOnTouched(fn: () => void): void {
     this.onTouch = fn;
   }
 

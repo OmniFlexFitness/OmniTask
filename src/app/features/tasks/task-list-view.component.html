@@ -267,42 +267,42 @@
         }
         <div class="w-6"></div>
         <!-- Drag handle placeholder -->
-        <div
-          class="cursor-pointer text-cyan-400 hover:text-cyan-300 transition-colors flex items-center gap-1"
+        <button type="button"
+          class="text-left cursor-pointer text-cyan-400 hover:text-cyan-300 transition-colors flex items-center gap-1"
           (click)="toggleSort('title')"
         >
           <span class="text-neon-blue">Task Name</span>
-          <span *ngIf="sortField() === 'title'" class="ml-1 text-purple-400">{{
-            sortDirection() === 'asc' ? '↑' : '↓'
-          }}</span>
-        </div>
-        <div
-          class="cursor-pointer text-slate-500 hover:text-cyan-400 transition-colors"
+          @if (sortField() === 'title') {
+            <span class="ml-1 text-purple-400">{{ sortDirection() === 'asc' ? '↑' : '↓' }}</span>
+          }
+        </button>
+        <button type="button"
+          class="text-left cursor-pointer text-slate-500 hover:text-cyan-400 transition-colors"
           (click)="toggleSort('dueDate')"
         >
           Due Date
-          <span *ngIf="sortField() === 'dueDate'" class="ml-1 text-purple-400">{{
-            sortDirection() === 'asc' ? '↑' : '↓'
-          }}</span>
-        </div>
-        <div
-          class="cursor-pointer text-slate-500 hover:text-cyan-400 transition-colors"
+          @if (sortField() === 'dueDate') {
+            <span class="ml-1 text-purple-400">{{ sortDirection() === 'asc' ? '↑' : '↓' }}</span>
+          }
+        </button>
+        <button type="button"
+          class="text-left cursor-pointer text-slate-500 hover:text-cyan-400 transition-colors"
           (click)="toggleSort('priority')"
         >
           Priority
-          <span *ngIf="sortField() === 'priority'" class="ml-1 text-purple-400">{{
-            sortDirection() === 'asc' ? '↑' : '↓'
-          }}</span>
-        </div>
-        <div
-          class="cursor-pointer text-slate-500 hover:text-cyan-400 transition-colors"
+          @if (sortField() === 'priority') {
+            <span class="ml-1 text-purple-400">{{ sortDirection() === 'asc' ? '↑' : '↓' }}</span>
+          }
+        </button>
+        <button type="button"
+          class="text-left cursor-pointer text-slate-500 hover:text-cyan-400 transition-colors"
           (click)="toggleSort('status')"
         >
           Status
-          <span *ngIf="sortField() === 'status'" class="ml-1 text-purple-400">{{
-            sortDirection() === 'asc' ? '↑' : '↓'
-          }}</span>
-        </div>
+          @if (sortField() === 'status') {
+            <span class="ml-1 text-purple-400">{{ sortDirection() === 'asc' ? '↑' : '↓' }}</span>
+          }
+        </button>
 
         @if (project()?.pointScaleConfig) {
           <div class="text-slate-500">Points</div>
@@ -388,6 +388,9 @@
               [class.bg-purple-500/5]="isSelected(task.id)"
               [class.border-purple-500/30]="isSelected(task.id)"
               class="group hover:bg-cyan-500/5 transition-all cursor-pointer bg-[#0a0f1e]/80 border-l-2 border-transparent hover:border-cyan-500/50"
+              #taskCard role="group" tabindex="0"
+              [attr.aria-label]="task.title"
+              (keydown.enter)="$event.target === taskCard && taskCard.click()"
               (click)="selectionMode() ? toggleTaskSelection(task.id) : taskClick.emit(task)"
             >
             <!-- Custom Drag Preview -->
@@ -410,8 +413,10 @@
 
               <!-- Selection Checkbox (shown in selection mode) -->
               @if (selectionMode()) {
-                <div class="w-5 flex items-center" (click)="$event.stopPropagation()">
+                <div class="w-5 flex items-center">
                   <input
+                    (click)="$event.stopPropagation()"
+                    [attr.aria-label]="'Select ' + task.title"
                     type="checkbox"
                     class="w-4 h-4 rounded border-slate-500 bg-slate-800 text-purple-500 focus:ring-purple-500 focus:ring-offset-0 cursor-pointer"
                     [checked]="isSelected(task.id)"
@@ -457,7 +462,7 @@
                   }
                 </div>
 
-                <div
+                <button type="button" [attr.aria-pressed]="task.status === 'done'" aria-label="Toggle completion"
                   class="w-5 h-5 rounded-full border-2 flex items-center justify-center cursor-pointer transition-colors flex-shrink-0"
                   [class.border-cyan-500]="task.status === 'done'"
                   [class.bg-cyan-500]="task.status === 'done'"
@@ -479,7 +484,7 @@
                       />
                     </svg>
                   }
-                </div>
+                </button>
                 
                 <div class="flex items-center gap-2 truncate font-medium text-sm md-inline-title"
                   [class.line-through]="task.status === 'done'"

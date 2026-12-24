@@ -32,8 +32,8 @@
     <div class="grid gap-4 sm:grid-cols-2">
       <!-- Format -->
       <div>
-        <label class="block text-xs font-medium text-slate-400 mb-1.5">Format</label>
-        <div class="flex gap-2">
+        <span class="block text-xs font-medium text-slate-400 mb-1.5">Format</span>
+        <div role="group" aria-label="Format" class="flex gap-2">
           <button
             type="button"
             (click)="exportFormat.set('csv')"
@@ -59,8 +59,8 @@
 
       <!-- Project -->
       <div>
-        <label class="block text-xs font-medium text-slate-400 mb-1.5">Project</label>
-        <select
+        <label for="data-export-import-project" class="block text-xs font-medium text-slate-400 mb-1.5">Project</label>
+        <select id="data-export-import-project"
           class="w-full bg-slate-950/50 border border-white/10 rounded-lg px-3 py-2 text-sm text-white focus:border-purple-500 focus:ring-1 focus:ring-purple-500 transition-colors"
           [ngModel]="selectedProjectId()"
           (ngModelChange)="selectedProjectId.set($event)"
@@ -130,8 +130,8 @@
 
     <!-- Target project -->
     <div class="mb-4">
-      <label class="block text-xs font-medium text-slate-400 mb-1.5">Import into project</label>
-      <select
+      <label for="data-export-import-import-into-project" class="block text-xs font-medium text-slate-400 mb-1.5">Import into project</label>
+      <select id="data-export-import-import-into-project"
         class="w-full sm:w-64 bg-slate-950/50 border border-white/10 rounded-lg px-3 py-2 text-sm text-white focus:border-purple-500 focus:ring-1 focus:ring-purple-500 transition-colors"
         [ngModel]="importProjectId()"
         (ngModelChange)="importProjectId.set($event)"

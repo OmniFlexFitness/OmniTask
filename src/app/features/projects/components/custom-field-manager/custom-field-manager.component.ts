@@ -5,7 +5,6 @@ import {
   signal,
   computed,
   ChangeDetectionStrategy,
-  effect,
 } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -247,7 +246,7 @@ export class CustomFieldManagerComponent {
     if (!this.canCreateField()) return;
 
     try {
-      const fieldData: any = {
+      const fieldData: Parameters<CustomFieldService['createCustomField']>[0] = {
         name: this.newFieldName.trim(),
         type: this.newFieldType(),
       };

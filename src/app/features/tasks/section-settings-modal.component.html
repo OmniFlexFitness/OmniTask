@@ -1,8 +1,9 @@
-<div class="ofx-modal-overlay" (click)="onOverlayClick($event)">
-      <div class="ofx-modal" (click)="$event.stopPropagation()">
+<div class="ofx-modal-overlay">
+      <button type="button" class="absolute inset-0" aria-label="Dismiss" (click)="onOverlayClick($event)"></button>
+      <div class="relative ofx-modal">
         <header class="ofx-modal-header">
           <h2 class="text-xl font-bold text-white">Column Settings</h2>
-          <button class="ofx-icon-button" (click)="close.emit()">
+          <button class="ofx-icon-button" (click)="closeRequested.emit()">
             <svg
               xmlns="http://www.w3.org/2000/svg"
               class="h-5 w-5"
@@ -23,8 +24,8 @@
         <form [formGroup]="form" (ngSubmit)="submit()" class="ofx-modal-body space-y-5">
           <!-- Column Name -->
           <div>
-            <label class="block text-sm font-semibold text-slate-200 mb-2">Column Name</label>
-            <input
+            <label for="section-settings-modal-column-name" class="block text-sm font-semibold text-slate-200 mb-2">Column Name</label>
+            <input id="section-settings-modal-column-name"
               type="text"
               formControlName="name"
               placeholder="e.g., Backlog, In Review"
@@ -35,10 +36,10 @@
 
           <!-- Description -->
           <div>
-            <label class="block text-sm font-semibold text-slate-200 mb-2"
+            <label for="section-settings-modal-description-optional" class="block text-sm font-semibold text-slate-200 mb-2"
               >Description <span class="text-slate-500 font-normal">(Optional)</span></label
             >
-            <textarea
+            <textarea id="section-settings-modal-description-optional"
               formControlName="description"
               rows="2"
               placeholder="What kind of tasks belong here?"
@@ -49,8 +50,8 @@
           <div class="grid grid-cols-2 gap-4">
             <!-- Status Category -->
             <div>
-              <label class="block text-sm font-semibold text-slate-200 mb-2">Status Category</label>
-              <select formControlName="status" class="ofx-select w-full">
+              <label for="section-settings-modal-status-category" class="block text-sm font-semibold text-slate-200 mb-2">Status Category</label>
+              <select id="section-settings-modal-status-category" formControlName="status" class="ofx-select w-full">
                 @for (opt of statusOptions; track opt.value) {
                   <option [value]="opt.value">{{ opt.label }}</option>
                 }
@@ -59,12 +60,12 @@
 
             <!-- WIP Limit -->
             <div>
-              <label
+              <label for="section-settings-modal-wip-limit-optional"
                 class="block text-sm font-semibold text-slate-200 mb-2"
                 title="Work in Progress Limit"
                 >WIP Limit <span class="text-slate-500 font-normal">(Optional)</span></label
               >
-              <input
+              <input id="section-settings-modal-wip-limit-optional"
                 type="number"
                 formControlName="wipLimit"
                 placeholder="No limit"
@@ -76,8 +77,8 @@
 
           <!-- Color Selection -->
           <div>
-            <label class="block text-sm font-semibold text-slate-200 mb-3">Color Accent</label>
-            <div class="flex flex-wrap gap-2">
+            <span class="block text-sm font-semibold text-slate-200 mb-3">Color Accent</span>
+            <div role="group" aria-label="Color Accent" class="flex flex-wrap gap-2">
               @for (color of colors; track color) {
                 <button
                   type="button"
@@ -122,7 +123,7 @@
         </form>
 
         <footer class="ofx-modal-footer">
-          <button type="button" class="ofx-ghost-button" (click)="close.emit()">Cancel</button>
+          <button type="button" class="ofx-ghost-button" (click)="closeRequested.emit()">Cancel</button>
           <button
             type="submit"
             class="ofx-gradient-button"

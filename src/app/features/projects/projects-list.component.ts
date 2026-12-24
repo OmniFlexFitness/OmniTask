@@ -85,7 +85,7 @@ export class ProjectsListComponent {
     this.editingProject.set(null);
   }
 
-  onProjectSaved(project: Project) {
+  onProjectSaved(_project: Project) {
     this.closeModal();
     // Optionally navigate to the new/edited project
   }

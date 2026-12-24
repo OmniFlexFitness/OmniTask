@@ -130,7 +130,7 @@
     <app-task-detail-modal
       [task]="openTask()"
       [projectId]="openTask()?.projectId || null"
-      (close)="openTask.set(null)"
+      (closeRequested)="openTask.set(null)"
     ></app-task-detail-modal>
   }
 
@@ -140,7 +140,7 @@
       [projectId]="createInitialProjectId()!"
       [initialSectionId]="null"
       [initialDueDate]="null"
-      (close)="closeCreateModal()"
+      (closeRequested)="closeCreateModal()"
       (created)="onTaskCreated($event); closeCreateModal()"
     ></app-task-create-modal>
   }

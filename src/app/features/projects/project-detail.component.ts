@@ -1,6 +1,5 @@
 import {
   Component,
-  computed,
   inject,
   signal,
   effect,
@@ -16,7 +15,7 @@ import { ProjectService } from '../../core/services/project.service';
 import { TaskService } from '../../core/services/task.service';
 import { DialogService } from '../../core/services/dialog.service';
 import { GoogleSheetsAutoSyncService } from '../../core/services/google-sheets-auto-sync.service';
-import { Project, Task, TaskViewMode } from '../../core/models/domain.model';
+import { Task, TaskViewMode } from '../../core/models/domain.model';
 
 import { ProjectStatsCardComponent } from './components/project-stats-card.component';
 import { ProjectSettingsPanelComponent } from './components/project-settings-panel.component';

@@ -1,24 +1,24 @@
 import { of, Observable } from 'rxjs';
 
 export class Firestore {}
-export type DocumentReference<T = any> = any;
-export type CollectionReference<T = any> = any;
-export type DocumentData = any;
-export interface DocumentSnapshot<T = any> {
+export type DocumentReference<T = DocumentData> = { readonly id: string; readonly dataType?: T };
+export type CollectionReference<T = DocumentData> = { readonly id: string; readonly dataType?: T };
+export type DocumentData = import('firebase/firestore').DocumentData;
+export interface DocumentSnapshot<T = DocumentData> {
   exists(): boolean;
   data(): T | undefined;
   id: string;
   ref: DocumentReference<T>;
 }
-export interface QueryDocumentSnapshot<T = any> extends DocumentSnapshot<T> {
+export interface QueryDocumentSnapshot<T = DocumentData> extends DocumentSnapshot<T> {
   data(): T;
 }
-export interface QuerySnapshot<T = any> {
+export interface QuerySnapshot<T = DocumentData> {
   readonly docs: Array<QueryDocumentSnapshot<T>>;
   readonly empty: boolean;
-  forEach(callback: (result: QueryDocumentSnapshot<T>) => void, thisArg?: any): void;
+  forEach(callback: (result: QueryDocumentSnapshot<T>) => void, thisArg?: unknown): void;
 }
-export type Query<T = any> = any;
+export type Query<T = DocumentData> = { readonly id: string; readonly dataType?: T };
 
 export class Timestamp {
   seconds: number;
@@ -41,22 +41,22 @@ export class Timestamp {
   }
 }
 
-export const collectionData: <T = any>(query: any, options?: any) => Observable<T[]> = jasmine
+export const collectionData: <T = DocumentData>(query: unknown, options?: unknown) => Observable<T[]> = jasmine
   .createSpy('collectionData')
   .and.callFake(() => of([]));
 
-export const docData: <T = any>(ref: any, options?: any) => Observable<T | undefined> = jasmine
+export const docData: <T = DocumentData>(ref: unknown, options?: unknown) => Observable<T | undefined> = jasmine
   .createSpy('docData')
   .and.callFake(() => of(undefined));
 
 export const collection = jasmine.createSpy('collection').and.returnValue({});
 export const doc = jasmine.createSpy('doc').and.returnValue({});
 
-export const getDocs: <T = any>(query: any) => Promise<QuerySnapshot<T>> = jasmine
+export const getDocs: <T = DocumentData>(query: unknown) => Promise<QuerySnapshot<T>> = jasmine
   .createSpy('getDocs')
   .and.callFake(() => Promise.resolve({ docs: [], empty: true, forEach: () => {} }));
 
-export const getDoc: <T = any>(ref: any) => Promise<DocumentSnapshot<T>> = jasmine
+export const getDoc: <T = DocumentData>(ref: unknown) => Promise<DocumentSnapshot<T>> = jasmine
   .createSpy('getDoc')
   .and.callFake(() =>
     Promise.resolve({ exists: () => false, data: () => undefined, id: 'mock-id', ref: {} }),
@@ -72,7 +72,7 @@ export const query = jasmine.createSpy('query').and.returnValue({});
 export const where = jasmine.createSpy('where').and.returnValue({});
 export const orderBy = jasmine.createSpy('orderBy').and.returnValue({});
 export const limit = jasmine.createSpy('limit').and.returnValue({});
-export const onSnapshot = jasmine.createSpy('onSnapshot').and.callFake((q: any, callback: any) => {
+export const onSnapshot = jasmine.createSpy('onSnapshot').and.callFake((q: unknown, callback: unknown) => {
   if (typeof callback === 'function') {
     callback({ docs: [], docChanges: () => [] });
   }

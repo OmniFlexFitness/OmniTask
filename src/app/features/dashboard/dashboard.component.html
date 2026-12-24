@@ -1,10 +1,10 @@
 <div class="h-screen flex overflow-hidden bg-[#050810]">
       <!-- Mobile Sidebar Backdrop -->
       @if (mobileSidebarOpen()) {
-        <div
+        <button type="button" aria-label="Dismiss"
           class="fixed inset-0 z-40 bg-black/70 lg:hidden"
           (click)="mobileSidebarOpen.set(false)"
-        ></div>
+        ></button>
       }
 
       <!-- Sidebar -->
@@ -132,7 +132,7 @@
       @if (editProjectModal()) {
         <app-project-form-modal
           [editProject]="editProjectModal()"
-          (close)="editProjectModal.set(null)"
+          (closeRequested)="editProjectModal.set(null)"
           (saved)="onProjectSaved($event)"
         ></app-project-form-modal>
       }
@@ -141,7 +141,7 @@
         <app-task-detail-modal
           [task]="openTask()"
           [projectId]="selectedProjectId()"
-          (close)="openTask.set(null)"
+          (closeRequested)="openTask.set(null)"
           (updated)="onTaskUpdated($event)"
           (deleted)="onTaskDeleted($event)"
         ></app-task-detail-modal>
@@ -152,17 +152,16 @@
           [projectId]="selectedProjectId()!"
           [initialSectionId]="createModalSectionId()"
           [initialDueDate]="createModalDueDate()"
-          (close)="closeCreateModal()"
+          (closeRequested)="closeCreateModal()"
           (created)="onTaskCreated($event)"
         ></app-task-create-modal>
       }
 
       @if (showFieldManager() && currentProject()) {
         <div
-          class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70"
-          (click)="showFieldManager.set(false)"
-        >
-          <div class="w-full max-w-lg" (click)="$event.stopPropagation()">
+          class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70">
+          <button type="button" class="absolute inset-0" aria-label="Dismiss" (click)="showFieldManager.set(false)"></button>
+          <div class="relative w-full max-w-lg">
             <app-custom-field-manager [project]="currentProject()!"></app-custom-field-manager>
           </div>
         </div>

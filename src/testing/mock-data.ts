@@ -2,9 +2,6 @@ import { Timestamp } from '@angular/fire/firestore';
 import {
   Project,
   Task,
-  Tag,
-  CustomFieldDefinition,
-  Section,
 } from '../app/core/models/domain.model';
 import { UserProfile } from '../app/core/models/user.model';
 

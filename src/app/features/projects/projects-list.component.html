@@ -67,6 +67,9 @@
             <div
               class="project-card group relative bg-slate-900/80 border border-white/10 rounded-xl p-5 cursor-pointer"
               [style.--project-color]="project.color || '#6366f1'"
+              #projectCard role="group" tabindex="0"
+              [attr.aria-label]="project.name"
+              (keydown.enter)="$event.target === projectCard && projectCard.click()"
               (click)="openProject(project)"
             >
               <!-- Color Bar -->
@@ -218,13 +221,10 @@
       <!-- Delete Confirmation Modal -->
       @if (projectToDelete()) {
         <div
-          class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/80"
-          (click)="projectToDelete.set(null)"
-        >
+          class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/80">
+          <button type="button" class="absolute inset-0" aria-label="Dismiss" (click)="projectToDelete.set(null)"></button>
           <div
-            class="w-full max-w-md bg-slate-900 border border-white/10 rounded-2xl p-6 shadow-2xl"
-            (click)="$event.stopPropagation()"
-          >
+            class="relative w-full max-w-md bg-slate-900 border border-white/10 rounded-2xl p-6 shadow-2xl">
             <div class="flex items-center gap-3 mb-4">
               <div class="p-2 rounded-full bg-rose-500/20">
                 <svg
@@ -274,7 +274,7 @@
       @if (showCreateModal() || editingProject()) {
         <app-project-form-modal
           [editProject]="editingProject()"
-          (close)="closeModal()"
+          (closeRequested)="closeModal()"
           (saved)="onProjectSaved($event)"
         ></app-project-form-modal>
       }

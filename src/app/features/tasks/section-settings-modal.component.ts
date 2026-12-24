@@ -37,7 +37,7 @@ export class SectionSettingsModalComponent implements OnInit {
 
   section = input.required<Section>();
 
-  close = output<void>();
+  closeRequested = output<void>();
   save = output<Partial<Section>>();
   delete = output<void>();
 
@@ -67,7 +67,7 @@ export class SectionSettingsModalComponent implements OnInit {
 
   onOverlayClick(event: MouseEvent) {
     if (event.target === event.currentTarget) {
-      this.close.emit();
+      this.closeRequested.emit();
     }
   }
 

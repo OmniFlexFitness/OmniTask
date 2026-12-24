@@ -2,7 +2,7 @@
 <div class="mb-6">
   <div class="flex items-center justify-between mb-3">
     <div class="flex items-center gap-3">
-      <label class="text-xs font-semibold text-slate-500 uppercase tracking-widest">Subtasks</label>
+      <span class="text-xs font-semibold text-slate-500 uppercase tracking-widest">Subtasks</span>
       <span class="text-xs text-slate-500">{{ completedSubtasksCount() }}/{{ subtasks().length }}</span>
     </div>
     <ng-content select="[actions]"></ng-content>
@@ -34,12 +34,12 @@
               </svg>
             }
           </button>
-          <span
-            class="flex-1 text-sm cursor-pointer"
+          <button type="button"
+            class="flex-1 text-left text-sm cursor-pointer"
             [class.line-through]="subtask.status === 'done'"
             [class.text-slate-300]="subtask.status !== 'done'"
             (click)="toggleSubtaskExpanded(subtask.id)"
-            >{{ subtask.title }}</span>
+            >{{ subtask.title }}</button>
           <!-- Subtask assignee avatars -->
           @if (subtask.assigneeNames?.length) {
             <div class="flex -space-x-1">

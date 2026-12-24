@@ -11,7 +11,6 @@ import {
 } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { MarkdownPipe } from '../../pipes/markdown.pipe';
 import TurndownService from 'turndown';
 import { marked } from 'marked';
 import DOMPurify from 'dompurify';
@@ -193,7 +192,7 @@ export class MarkdownEditorComponent {
     this.onInput();
   }
 
-  wrapSelection(markdownPrefix: string, markdownSuffix: string): void {
+  wrapSelection(markdownPrefix: string, _markdownSuffix: string): void {
     // Map previous markdown wrappers to standard execCommand
     if (markdownPrefix === '**') this.execCmd('bold');
     else if (markdownPrefix === '*') this.execCmd('italic');

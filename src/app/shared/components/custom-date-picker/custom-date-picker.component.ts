@@ -1,11 +1,9 @@
 import {
   Component,
+  ChangeDetectionStrategy,
   forwardRef,
   signal,
   computed,
-  inject,
-  ElementRef,
-  HostListener,
   effect,
   input,
   output,
@@ -17,6 +15,7 @@ import { OverlayModule } from '@angular/cdk/overlay';
 @Component({
   selector: 'app-custom-date-picker',
   standalone: true,
+  changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [CommonModule, OverlayModule],
   providers: [
     {
@@ -29,6 +28,7 @@ import { OverlayModule } from '@angular/cdk/overlay';
     <div class="relative w-full" [class.opacity-50]="isDisabled()">
       <!-- Trigger -->
       <button
+        [attr.id]="controlId()"
         type="button"
         (click)="toggleOpen()"
         [disabled]="isDisabled()"
@@ -40,7 +40,7 @@ import { OverlayModule } from '@angular/cdk/overlay';
         cdkOverlayOrigin
         #trigger="cdkOverlayOrigin"
       >
-        <span [class.text-slate-300]="value()" [class.text-slate-500]="!value()">
+        <span [class.text-slate-300]="selectedDate()" [class.text-slate-500]="!selectedDate()">
           {{ displayValue() || placeholder() }}
         </span>
         <svg
@@ -163,11 +163,12 @@ import { OverlayModule } from '@angular/cdk/overlay';
   `,
 })
 export class CustomDatePickerComponent implements ControlValueAccessor {
+  controlId = input<string>();
   placeholder = input<string>('mm/dd/yyyy');
-  valueInput = input<string | Date | null>(null, { alias: 'value' });
+  value = input<string | Date | null>(null);
   valueChange = output<string | null>();
 
-  value = signal<Date | null>(null);
+  selectedDate = signal<Date | null>(null);
   viewDate = signal<Date>(new Date());
   isOpen = signal(false);
   isDisabled = signal(false);
@@ -175,7 +176,7 @@ export class CustomDatePickerComponent implements ControlValueAccessor {
   constructor() {
     effect(
       () => {
-        const val = this.valueInput();
+        const val = this.value();
         if (val !== undefined) {
           this.writeValue(val);
         }
@@ -190,7 +191,7 @@ export class CustomDatePickerComponent implements ControlValueAccessor {
 
   // Selected value display
   displayValue = computed(() => {
-    const val = this.value();
+    const val = this.selectedDate();
     if (!val) return '';
     return val.toLocaleDateString('en-US', { month: '2-digit', day: '2-digit', year: 'numeric' });
   });
@@ -233,7 +234,7 @@ export class CustomDatePickerComponent implements ControlValueAccessor {
 
   private createDayObject(date: Date, isCurrentMonth: boolean) {
     const today = new Date();
-    const val = this.value();
+    const val = this.selectedDate();
 
     const isToday =
       date.getDate() === today.getDate() &&
@@ -250,10 +251,10 @@ export class CustomDatePickerComponent implements ControlValueAccessor {
   }
 
   // CVA implementations
-  onChange: any = () => {};
-  onTouch: any = () => {};
+  onChange: (value: string | null) => void = () => {};
+  onTouch: () => void = () => {};
 
-  writeValue(obj: any): void {
+  writeValue(obj: string | Date | number | null): void {
     if (obj) {
       // Handle string format "YYYY-MM-DD"
       if (typeof obj === 'string') {
@@ -265,7 +266,7 @@ export class CustomDatePickerComponent implements ControlValueAccessor {
             parseInt(parts[2], 10),
           );
           if (!isNaN(d.getTime())) {
-            this.value.set(d);
+            this.selectedDate.set(d);
             this.viewDate.set(new Date(d.getTime()));
             return;
           }
@@ -273,20 +274,20 @@ export class CustomDatePickerComponent implements ControlValueAccessor {
       } else {
         const d = new Date(obj);
         if (!isNaN(d.getTime())) {
-          this.value.set(d);
+          this.selectedDate.set(d);
           this.viewDate.set(new Date(d.getTime()));
           return;
         }
       }
     }
-    this.value.set(null);
+    this.selectedDate.set(null);
   }
 
-  registerOnChange(fn: any): void {
+  registerOnChange(fn: (value: string | null) => void): void {
     this.onChange = fn;
   }
 
-  registerOnTouched(fn: any): void {
+  registerOnTouched(fn: () => void): void {
     this.onTouch = fn;
   }
 
@@ -299,7 +300,7 @@ export class CustomDatePickerComponent implements ControlValueAccessor {
     if (this.isDisabled()) return;
     if (!this.isOpen()) {
       // Reset view date to selected value or today when opening
-      const val = this.value();
+      const val = this.selectedDate();
       this.viewDate.set(val ? new Date(val.getTime()) : new Date());
     }
     this.isOpen.update((v) => !v);
@@ -323,7 +324,7 @@ export class CustomDatePickerComponent implements ControlValueAccessor {
   }
 
   selectDate(date: Date) {
-    this.value.set(date);
+    this.selectedDate.set(date);
     const dateStr = this.formatDate(date);
     this.onChange(dateStr);
     this.valueChange.emit(dateStr);
@@ -335,7 +336,7 @@ export class CustomDatePickerComponent implements ControlValueAccessor {
   }
 
   clear() {
-    this.value.set(null);
+    this.selectedDate.set(null);
     this.onChange(null);
     this.valueChange.emit(null);
     this.close();

@@ -1,3 +1,4 @@
+import type { CustomFieldValue } from '../../core/models/domain.model';
 import {
   Component,
   input,
@@ -14,11 +15,10 @@ import { TaskService } from '../../core/services/task.service';
 import { ProjectService } from '../../core/services/project.service';
 import { DialogService } from '../../core/services/dialog.service';
 import { ContactsService } from '../../core/services/contacts.service';
-import { Contact } from '../../core/models/contact.model';
 
 import { CustomFieldService } from '../../core/services/custom-field.service';
 import { TaskDependencyService } from '../../core/services/task-dependency.service';
-import { Task, Project, CustomFieldDefinition, PointValue } from '../../core/models/domain.model';
+import { Task, PointValue } from '../../core/models/domain.model';
 import { UserGroupMember } from '../../core/models/user-group.model';
 import { toSignal, toObservable } from '@angular/core/rxjs-interop';
 import { switchMap, of, map, BehaviorSubject, debounceTime, firstValueFrom } from 'rxjs';
@@ -28,10 +28,8 @@ import {
 } from '../../shared/components/autocomplete-input/autocomplete-input.component';
 import { MarkdownEditorComponent } from '../../shared/components/markdown-editor/markdown-editor.component';
 import {
-  CustomSelectComponent,
   SelectOption,
 } from '../../shared/components/custom-select/custom-select.component';
-import { CustomDatePickerComponent } from '../../shared/components/custom-date-picker/custom-date-picker.component';
 
 import { TaskDetailHeaderComponent } from './components/task-detail-header';
 import { TaskFieldsSidebarComponent } from './components/task-fields-sidebar';
@@ -80,7 +78,7 @@ export class TaskDetailModalComponent {
   projectId = input<string | null>(null);
 
   // Output
-  close = output<void>();
+  closeRequested = output<void>();
   updated = output<Task>();
   deleted = output<string>();
 
@@ -178,7 +176,7 @@ export class TaskDetailModalComponent {
   blockedByTasks = signal<Task[]>([]);
   allProjectTasks = signal<Task[]>([]); // For dependency autocomplete
 
-  customFieldValues = signal<Record<string, any>>({});
+  customFieldValues = signal<Record<string, CustomFieldValue>>({});
 
   // Point value
   pointValue = signal<PointValue | undefined>(undefined);
@@ -226,7 +224,7 @@ export class TaskDetailModalComponent {
             title: task.title,
             description: task.description,
             status: task.status,
-            startDate: (task as any).startDate ? this.toInputDate((task as any).startDate) : '',
+            startDate: task.startDate ? this.toInputDate(task.startDate) : '',
             dueDate: task.dueDate ? this.toInputDate(task.dueDate) : '',
             priority: task.priority,
             sectionId: task.sectionId || null,
@@ -299,14 +297,15 @@ export class TaskDetailModalComponent {
     }
   }
 
-  autoResize(element: any) {
+  autoResize(element: EventTarget | null) {
+    if (!(element instanceof HTMLElement)) return;
     element.style.height = 'auto';
     element.style.height = element.scrollHeight + 'px';
   }
 
   async updateCustomField(
     fieldId: string,
-    value: string | number | boolean | Date | null | string[],
+    value: CustomFieldValue,
   ) {
     // Find the field definition to validate
     const field = this.projectCustomFields().find((f) => f.id === fieldId);
@@ -461,15 +460,13 @@ export class TaskDetailModalComponent {
       assignedToId: assigneeIds[0] || undefined,
       assigneeName: assigneeNames[0] || undefined,
       status: val.status as Task['status'],
+      startDate,
       dueDate,
       priority: val.priority as Task['priority'],
       sectionId: val.sectionId || undefined,
       customFieldValues: this.customFieldValues(),
       pointValue: this.pointValue(),
     };
-
-    // Add startDate to updates (extending Task type for this)
-    (updates as any).startDate = startDate;
 
     try {
       await this.taskService.updateTask(task.id, updates, project?.googleTaskListId);
@@ -515,7 +512,7 @@ export class TaskDetailModalComponent {
 
     await this.taskService.deleteTask(task.id, project?.googleTaskListId);
     this.deleted.emit(task.id);
-    this.close.emit();
+    this.closeRequested.emit();
   }
 
   // Dependency methods
@@ -533,8 +530,9 @@ export class TaskDetailModalComponent {
         await this.taskDependencyService.addDependency(evt.id, task.id);
       }
       this.loadRelatedTasks(task.id, task.projectId);
-    } catch (err: any) {
-      await this.dialogService.alert(err.message || 'Could not add dependency.', 'Error');
+    } catch (err) {
+      console.error('Failed to add dependency:', err);
+      await this.dialogService.alert('Could not add dependency.', 'Error');
     }
   }
 
@@ -556,14 +554,14 @@ export class TaskDetailModalComponent {
 
   onExampleClick(e: Event) {
     if (e.target === e.currentTarget) {
-      this.close.emit();
+      this.closeRequested.emit();
     }
   }
 
-  private toInputDate(date: any): string {
+  private toInputDate(date: Task['dueDate']): string {
     if (!date) return '';
     try {
-      const d = date.toDate ? date.toDate() : new Date(date);
+      const d = typeof date === 'object' && 'toDate' in date ? date.toDate() : new Date(date);
       return d.toISOString().split('T')[0];
     } catch {
       return '';

@@ -72,8 +72,11 @@ describe('TaskCreateModalComponent', () => {
   });
 
   it('should emit close when backdrop is clicked', () => {
-    spyOn(component.close, 'emit');
-    component.onBackdropClick({ target: null, currentTarget: null } as any);
-    expect(component.close.emit).toHaveBeenCalled();
+    spyOn(component.closeRequested, 'emit');
+    const modal: HTMLElement = fixture.nativeElement;
+    modal.querySelector('h2')!.click();
+    expect(component.closeRequested.emit).not.toHaveBeenCalled();
+    modal.querySelector<HTMLButtonElement>('button[aria-label="Dismiss"]')!.click();
+    expect(component.closeRequested.emit).toHaveBeenCalled();
   });
 });

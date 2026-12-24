@@ -2,7 +2,7 @@
   <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
     @for (field of customFields(); track field.id) {
       <div>
-        <label
+        <label [for]="'task-custom-fields-form-' + field.id"
           class="block text-[10px] font-semibold text-slate-400 uppercase tracking-widest mb-1 flex items-center justify-between"
         >
           {{ field.name }}
@@ -10,7 +10,7 @@
 
         @switch (field.type) {
           @case ('text') {
-            <input
+            <input [id]="'task-custom-fields-form-' + field.id"
               type="text"
               (input)="onFieldUpdate($event, field.id)"
               [class.border-rose-500]="customFieldErrors()[field.id]"
@@ -18,7 +18,7 @@
             />
           }
           @case ('number') {
-            <input
+            <input [id]="'task-custom-fields-form-' + field.id"
               type="number"
               (input)="onFieldUpdate($event, field.id)"
               [class.border-rose-500]="customFieldErrors()[field.id]"
@@ -28,7 +28,7 @@
           @case ('currency') {
             <div class="relative">
               <span class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-sm">{{ field.currencySymbol || '$' }}</span>
-              <input
+              <input [id]="'task-custom-fields-form-' + field.id"
                 type="number"
                 (input)="onFieldUpdate($event, field.id)"
                 [class.border-rose-500]="customFieldErrors()[field.id]"
@@ -37,7 +37,7 @@
             </div>
           }
           @case ('date') {
-            <input
+            <input [id]="'task-custom-fields-form-' + field.id"
               type="date"
               (input)="onFieldUpdate($event, field.id)"
               [class.border-rose-500]="customFieldErrors()[field.id]"
@@ -46,7 +46,7 @@
           }
           @case ('checkbox') {
             <div class="flex items-center h-full pt-1">
-              <input
+              <input [id]="'task-custom-fields-form-' + field.id"
                 type="checkbox"
                 (change)="onCheckboxUpdate($event, field.id)"
                 class="w-5 h-5 rounded border-white/10 bg-slate-950/50 text-cyan-500 focus:ring-cyan-500 focus:ring-offset-slate-900"
@@ -54,7 +54,7 @@
             </div>
           }
           @case ('url') {
-            <input
+            <input [id]="'task-custom-fields-form-' + field.id"
               type="url"
               placeholder="https://"
               (input)="onFieldUpdate($event, field.id)"
@@ -63,7 +63,7 @@
             />
           }
           @case ('dropdown') {
-            <select
+            <select [id]="'task-custom-fields-form-' + field.id"
               (change)="onFieldUpdate($event, field.id)"
               [class.border-rose-500]="customFieldErrors()[field.id]"
               class="w-full bg-slate-950/50 border border-white/10 rounded-lg px-3 py-2 text-sm text-slate-300 focus:border-cyan-500 focus:ring-1 focus:ring-cyan-500 transition-colors"
@@ -76,7 +76,7 @@
           }
           @case ('multi-select') {
             <!-- Use a standard multi-select for simplicity in creation modal -->
-            <select
+            <select [id]="'task-custom-fields-form-' + field.id"
               multiple
               (change)="fieldUpdated.emit({fieldId: field.id, value: getMultiSelectValues($event)})"
               [class.border-rose-500]="customFieldErrors()[field.id]"
@@ -88,7 +88,7 @@
             </select>
           }
           @case ('status') {
-            <select
+            <select [id]="'task-custom-fields-form-' + field.id"
               (change)="onFieldUpdate($event, field.id)"
               [class.border-rose-500]="customFieldErrors()[field.id]"
               class="w-full bg-slate-950/50 border border-white/10 rounded-lg px-3 py-2 text-sm text-slate-300 focus:border-cyan-500 focus:ring-1 focus:ring-cyan-500 transition-colors"
@@ -100,7 +100,7 @@
             </select>
           }
           @case ('user') {
-            <input
+            <input [id]="'task-custom-fields-form-' + field.id"
               type="text"
               placeholder="Username/Email"
               (input)="onFieldUpdate($event, field.id)"

@@ -9,7 +9,7 @@ import { SUPER_ADMIN_EMAIL } from '../constants';
  * super-admin email, and any user granted `permissions.isSuperAdmin` can
  * access it.
  */
-export const adminGuard: CanActivateFn = (route, state) => {
+export const adminGuard: CanActivateFn = () => {
   const auth = inject(AuthService);
   const router = inject(Router);
 
@@ -33,7 +33,7 @@ export const adminGuard: CanActivateFn = (route, state) => {
  * Guard for super-admin-only areas (permissions management). Restricted
  * to the designated super-admin email and users flagged `isSuperAdmin`.
  */
-export const superAdminGuard: CanActivateFn = (route, state) => {
+export const superAdminGuard: CanActivateFn = () => {
   const auth = inject(AuthService);
   const router = inject(Router);
 

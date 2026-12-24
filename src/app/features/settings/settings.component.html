@@ -90,11 +90,12 @@
 
           <!-- Avatar Color Picker -->
           <div class="mb-6">
-            <label class="block text-sm font-medium text-slate-300 mb-3">
+            <span class="block text-sm font-medium text-slate-300 mb-3">
               Avatar Color
               <span class="text-slate-500 font-normal ml-2">(Used when no profile photo)</span>
-            </label>
-            <div class="flex flex-wrap gap-3">
+            </span>
+            <div role="group" aria-label="Avatar Color
+              (Used when no profile photo)" class="flex flex-wrap gap-3">
               @for (color of avatarColors; track color.value) {
                 <button
                   type="button"
@@ -128,8 +129,8 @@
 
           <!-- Display Name -->
           <div class="mb-6">
-            <label class="block text-sm font-medium text-slate-300 mb-2">Display Name</label>
-            <input
+            <label for="settings-display-name" class="block text-sm font-medium text-slate-300 mb-2">Display Name</label>
+            <input id="settings-display-name"
               type="text"
               [(ngModel)]="displayName"
               class="w-full bg-slate-950/50 border border-white/10 rounded-lg px-4 py-2.5 text-white placeholder-slate-500 focus:border-purple-500 focus:ring-1 focus:ring-purple-500 transition-colors"
@@ -138,11 +139,11 @@
 
           <!-- Job Title -->
           <div class="mb-6">
-            <label class="block text-sm font-medium text-slate-300 mb-2">
+            <label for="settings-job-title-optional" class="block text-sm font-medium text-slate-300 mb-2">
               Job Title
               <span class="text-slate-500 font-normal ml-2">(Optional)</span>
             </label>
-            <input
+            <input id="settings-job-title-optional"
               type="text"
               [(ngModel)]="jobTitle"
               maxlength="80"
@@ -153,11 +154,11 @@
 
           <!-- Bio -->
           <div class="mb-6">
-            <label class="block text-sm font-medium text-slate-300 mb-2">
+            <label for="settings-bio-optional" class="block text-sm font-medium text-slate-300 mb-2">
               Bio
               <span class="text-slate-500 font-normal ml-2">(Optional)</span>
             </label>
-            <textarea
+            <textarea id="settings-bio-optional"
               [(ngModel)]="bio"
               rows="3"
               maxlength="280"
@@ -242,8 +243,8 @@
 
           <!-- Default View -->
           <div class="mb-6">
-            <label class="block text-sm font-medium text-slate-300 mb-2">Default view</label>
-            <div class="flex flex-wrap gap-2">
+            <span class="block text-sm font-medium text-slate-300 mb-2">Default view</span>
+            <div role="group" aria-label="Default view" class="flex flex-wrap gap-2">
               @for (view of dashboardViews; track view.value) {
                 <button
                   type="button"
@@ -267,8 +268,8 @@
 
           <!-- Accent Color -->
           <div class="mb-6">
-            <label class="block text-sm font-medium text-slate-300 mb-3">Accent color</label>
-            <div class="flex flex-wrap gap-3">
+            <span class="block text-sm font-medium text-slate-300 mb-3">Accent color</span>
+            <div role="group" aria-label="Accent color" class="flex flex-wrap gap-3">
               @for (color of avatarColors; track color.value) {
                 <button
                   type="button"

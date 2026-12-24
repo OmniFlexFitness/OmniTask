@@ -47,6 +47,9 @@
             [class.bg-slate-900]="!date.isCurrentMonth"
             [class.text-slate-600]="!date.isCurrentMonth"
             [class.hover:bg-white/5]="true"
+            #calendarCell role="group" tabindex="0"
+            [attr.aria-label]="date.iso"
+            (keydown.enter)="$event.target === calendarCell && calendarCell.click()"
             (click)="onDateClick(date.date)"
           >
             <div class="flex justify-between items-start p-1">

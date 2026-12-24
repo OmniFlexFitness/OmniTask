@@ -1,3 +1,4 @@
+import type { CustomFieldValue } from '../../../core/models/domain.model';
 import { Component, input, output, ChangeDetectionStrategy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { CustomFieldDefinition } from '../../../core/models/domain.model';
@@ -13,7 +14,7 @@ export class TaskCustomFieldsFormComponent {
   customFields = input.required<CustomFieldDefinition[]>();
   customFieldErrors = input.required<Record<string, string>>();
 
-  fieldUpdated = output<{ fieldId: string; value: any }>();
+  fieldUpdated = output<{ fieldId: string; value: CustomFieldValue }>();
 
   onFieldUpdate(event: Event, fieldId: string) {
     const target = event.target as HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement;

@@ -4,7 +4,6 @@ import {
   CdkDragDrop,
   DragDropModule,
   moveItemInArray,
-  transferArrayItem,
 } from '@angular/cdk/drag-drop';
 import { Task, Section, Project, wouldCreateTaskParentCycle } from '../../core/models/domain.model';
 import { TaskService } from '../../core/services/task.service';

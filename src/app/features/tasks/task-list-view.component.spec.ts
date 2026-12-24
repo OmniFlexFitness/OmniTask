@@ -73,6 +73,17 @@ describe('TaskListViewComponent', () => {
     expect(component).toBeTruthy();
   });
 
+  it('opens a row on Enter without activating it from a child button', () => {
+    const open = spyOn(component.taskClick, 'emit');
+    const root: HTMLElement = fixture.nativeElement;
+    const row = root.querySelector<HTMLElement>('[aria-label="A task"]')!;
+    const key = () => new KeyboardEvent('keydown', { key: 'Enter', bubbles: true });
+    row.querySelector<HTMLButtonElement>('[aria-label="Toggle completion"]')!.dispatchEvent(key());
+    expect(open).not.toHaveBeenCalled();
+    row.dispatchEvent(key());
+    expect(open).toHaveBeenCalledOnceWith(jasmine.objectContaining({ id: 't1' }));
+  });
+
   describe('filtering', () => {
     it('should hide old completed tasks by default', () => {
       // t3 is completed 1 hr ago, should be hidden

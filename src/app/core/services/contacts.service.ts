@@ -5,14 +5,12 @@ import {
   query,
   limit,
   getDocs,
-  where,
   orderBy,
   doc,
-  setDoc,
   Timestamp,
   writeBatch,
 } from '@angular/fire/firestore';
-import { Functions, httpsCallable } from '@angular/fire/functions';
+import { Functions } from '@angular/fire/functions';
 import {
   Observable,
   from,
@@ -21,12 +19,9 @@ import {
   map,
   shareReplay,
   combineLatest,
-  forkJoin,
   switchMap,
   tap,
-  firstValueFrom,
 } from 'rxjs';
-import { UserProfile } from '../models/user.model';
 import { GoogleContactsService, GoogleContact } from './google-contacts.service';
 import { AuthService } from '../auth/auth.service';
 
